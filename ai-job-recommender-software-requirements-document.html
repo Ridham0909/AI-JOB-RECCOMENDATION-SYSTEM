@@ -1,0 +1,563 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Job Recommender — SRD</title>
+<style>
+  :root {
+    --accent:  #3b82d4;
+    --accent2: #7c5cd8;
+    --green:   #059669;
+    --yellow:  #d97706;
+    --red:     #dc2626;
+    --bg:      #ffffff;
+    --surface: #f7f8fa;
+    --border:  #e5e7eb;
+    --text:    #1f2328;
+    --muted:   #57606a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+    padding: 2.5rem 1rem;
+  }
+  .page { max-width: 760px; margin: 0 auto; }
+
+  /* Cover */
+  .cover {
+    background: linear-gradient(135deg, #1e1b4b 0%, #1e3a5f 100%);
+    border-radius: 14px;
+    padding: 2.8rem 2.5rem 2.4rem;
+    color: #fff;
+    margin-bottom: 2.5rem;
+  }
+  .cover-label { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #93c5fd; margin-bottom: .6rem; }
+  .cover h1 { font-size: 1.9rem; font-weight: 800; line-height: 1.25; margin-bottom: .5rem; }
+  .cover h1 span { color: #93c5fd; }
+  .cover-sub { font-size: .95rem; color: #c7d2fe; margin-bottom: 1.4rem; }
+  .cover-meta { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .cover-pill {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 20px;
+    padding: .22rem .75rem;
+    font-size: .77rem;
+    font-weight: 500;
+    color: #e0e7ff;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2.2rem;
+  }
+  .toc-title { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: .7rem; }
+  .toc ol { padding-left: 1.2rem; }
+  .toc li { margin: .22rem 0; font-size: .88rem; }
+
+  /* Sections */
+  .section { margin-bottom: 2.4rem; }
+  h2 {
+    font-size: 1.1rem; font-weight: 700; color: var(--text);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: .4rem;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  h2 .num {
+    background: var(--accent);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+    padding: .15rem .45rem;
+    border-radius: 5px;
+    letter-spacing: .05em;
+  }
+  h3 { font-size: .95rem; font-weight: 600; color: var(--text); margin: 1rem 0 .5rem; }
+  h4 { font-size: .85rem; font-weight: 600; color: var(--muted); margin: .8rem 0 .3rem; text-transform: uppercase; letter-spacing: .07em; }
+  p { margin-bottom: .7rem; color: var(--text); }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: .8rem 0 1.2rem; font-size: .85rem; }
+  th {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: .5rem .75rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--muted);
+  }
+  td { border: 1px solid var(--border); padding: .48rem .75rem; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  /* Badges */
+  .badge {
+    display: inline-block; padding: .18rem .6rem; border-radius: 20px;
+    font-size: .72rem; font-weight: 600; white-space: nowrap;
+  }
+  .b-must   { background: #fee2e2; color: #991b1b; }
+  .b-should { background: #fef3c7; color: #92400e; }
+  .b-nice   { background: #dcfce7; color: #166534; }
+  .b-blue   { background: #dbeafe; color: #1e40af; }
+  .b-purple { background: #ede9fe; color: #5b21b6; }
+
+  /* Code */
+  code {
+    font-family: "Courier New", monospace;
+    font-size: .82em;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: .1rem .38rem;
+    border-radius: 4px;
+    color: #7c3aed;
+  }
+
+  /* Callouts */
+  .callout {
+    border-radius: 8px;
+    padding: .8rem 1rem;
+    margin: .8rem 0;
+    font-size: .88rem;
+    border-left: 4px solid;
+  }
+  .callout-blue   { background: #eff6ff; border-color: var(--accent); color: #1e40af; }
+  .callout-green  { background: #f0fdf4; border-color: var(--green);  color: #14532d; }
+  .callout-yellow { background: #fffbeb; border-color: var(--yellow); color: #78350f; }
+  .callout-red    { background: #fef2f2; border-color: var(--red);    color: #7f1d1d; }
+
+  /* Lists */
+  ul, ol { padding-left: 1.4rem; margin-bottom: .7rem; }
+  li { margin: .28rem 0; }
+
+  /* Req items */
+  .req { display: flex; gap: .6rem; align-items: flex-start; padding: .5rem 0; border-bottom: 1px dashed var(--border); }
+  .req:last-child { border-bottom: none; }
+  .req-id { font-family: "Courier New", monospace; font-size: .78rem; font-weight: 600; color: var(--muted); min-width: 60px; padding-top: .05rem; }
+  .req-body { flex: 1; font-size: .88rem; }
+  .req-body strong { display: block; color: var(--text); font-weight: 600; margin-bottom: .15rem; }
+  .req-body span { color: var(--muted); font-size: .82rem; }
+
+  /* Pipeline */
+  .pipeline {
+    display: flex; align-items: center; flex-wrap: wrap; gap: .4rem;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.2rem; margin: .8rem 0;
+  }
+  .pipe-step {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; padding: .4rem .8rem;
+    font-size: .78rem; font-weight: 600; color: var(--text);
+  }
+  .pipe-arrow { color: var(--muted); font-size: 1rem; }
+
+  /* Footer */
+  .footer {
+    text-align: center; color: var(--muted); font-size: .78rem;
+    padding: 1.2rem 0 .4rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 1.2rem 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  
+  <div class="cover">
+    <div class="cover-label">Software Requirements Document</div>
+    <h1>AI Job <span>Recommender</span> System</h1>
+    <div class="cover-sub">NLP-powered career matching platform built on real AI job market data</div>
+    <div class="cover-meta">
+      <span class="cover-pill">Version 1.0</span>
+      <span class="cover-pill">December 2026</span>
+      <span class="cover-pill">SEM 6 Internship Project</span>
+      <span class="cover-pill">Python · Streamlit · scikit-learn</span>
+      <span class="cover-pill">36,250 Job Postings · 39 Countries</span>
+    </div>
+  </div>
+
+  
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <ol>
+      <li>Project Overview</li>
+      <li>Objectives &amp; Goals</li>
+      <li>Scope</li>
+      <li>Dataset Description</li>
+      <li>System Architecture</li>
+      <li>ML / NLP Pipeline</li>
+      <li>Functional Requirements</li>
+      <li>Non-Functional Requirements</li>
+      <li>UI / UX Specification</li>
+      <li>Technology Stack</li>
+      <li>Data Flow</li>
+      <li>Constraints &amp; Limitations</li>
+      <li>Assumptions</li>
+      <li>Future Enhancements</li>
+    </ol>
+  </div>
+
+  
+  <div class="section">
+    <h2><span class="num">01</span> Project Overview</h2>
+    <p>The <strong>AI Job Recommender System</strong> is a web-based application that uses Natural Language Processing (NLP) and Machine Learning to match a user's skill profile against a curated database of 36,250 real AI/ML/Data Science job postings sourced from 20 Applicant Tracking Systems (ATS) across 39 countries.</p>
+    <p>The system addresses a core challenge in modern job searching: given the explosion of AI-related roles and the nuanced skill requirements each demands, it is increasingly difficult for candidates to identify the most relevant opportunities manually. This application automates that matching process using TF-IDF vectorization and cosine similarity scoring.</p>
+    <div class="callout callout-blue">
+      <strong>Primary Use Case:</strong> A job seeker selects their skills, sets filters for seniority, work arrangement, country, and job category, and receives a ranked list of job postings with percentage match scores, matched skill highlights, and direct links to original advertisements.
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <h2><span class="num">02</span> Objectives &amp; Goals</h2>
+    <table>
+      <thead><tr><th>#</th><th>Objective</th><th>Measurable Goal</th></tr></thead>
+      <tbody>
+        <tr><td>O1</td><td>Skill-based job matching using NLP</td><td>Cosine similarity score returned for every result</td></tr>
+        <tr><td>O2</td><td>Surface relevant jobs from a large corpus</td><td>Search across 36,250 postings in under 3 seconds</td></tr>
+        <tr><td>O3</td><td>Transparent skill match explanation</td><td>Per-result display of matched vs. all skills</td></tr>
+        <tr><td>O4</td><td>Market intelligence for job seekers</td><td>Charts for top skills, countries, salary, categories</td></tr>
+        <tr><td>O5</td><td>Browsable job directory</td><td>Full-text search + filter over all 36,250 jobs</td></tr>
+        <tr><td>O6</td><td>Attractive, production-quality UI</td><td>Dark-tech themed responsive Streamlit app</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div class="section">
+    <h2><span class="num">03</span> Scope</h2>
+    <h3>In Scope</h3>
+    <ul>
+      <li>Skill-based NLP recommendation engine using TF-IDF + cosine similarity</li>
+      <li>Multi-filter support: seniority, work arrangement, country, job category</li>
+      <li>Job result cards with match %, skills, salary, and source URL</li>
+      <li>Interactive market insights dashboard (charts and KPI metrics)</li>
+      <li>Searchable, filterable job browser for all 36,250 postings</li>
+      <li>Quick-pick skill group presets (ML/DL, Data, LLM/GenAI, MLOps)</li>
+      <li>Session-state management for persistent skill selections</li>
+    </ul>
+    <h3>Out of Scope</h3>
+    <ul>
+      <li>User authentication or account management</li>
+      <li>Job application submission or resume uploads</li>
+      <li>Real-time job scraping or live data feeds</li>
+      <li>Salary prediction or imputation models</li>
+      <li>Email alerts or notification system</li>
+      <li>Mobile native app (iOS / Android)</li>
+    </ul>
+  </div>
+
+  
+  <div class="section">
+    <h2><span class="num">04</span> Dataset Description</h2>
+    <p>Source: <strong>Global AI Job Market Intelligence</strong>, version 0.2.0-staging (December 2026). License: CC0 1.0 (public domain).</p>
+    <table>
+      <thead><tr><th>File</th><th>Rows</th><th>Purpose in App</th></tr></thead>
+      <tbody>
+        <tr><td><code>ai_jobs.csv</code></td><td>36,250</td><td>Primary data source — one row per unique job posting</td></tr>
+        <tr><td><code>job_skills.csv</code></td><td>534,097</td><td>Reference only (skills embedded in main table)</td></tr>
+        <tr><td><code>skills_taxonomy.csv</code></td><td>503</td><td>Skill canonical names for quick-pick validation</td></tr>
+        <tr><td><code>data_dictionary.csv</code></td><td>—</td><td>Column documentation reference</td></tr>
+      </tbody>
+    </table>
+    <h4>Key Columns Used by the Application</h4>
+    <table>
+      <thead><tr><th>Column</th><th>Type</th><th>Used For</th></tr></thead>
+      <tbody>
+        <tr><td><code>job_title</code></td><td>VARCHAR</td><td>Display, search</td></tr>
+        <tr><td><code>company_name</code></td><td>VARCHAR</td><td>Display, search</td></tr>
+        <tr><td><code>job_category</code></td><td>VARCHAR</td><td>Filter, charts</td></tr>
+        <tr><td><code>seniority_level</code></td><td>VARCHAR</td><td>Filter, display</td></tr>
+        <tr><td><code>work_arrangement</code></td><td>VARCHAR</td><td>Filter, display</td></tr>
+        <tr><td><code>country_name</code></td><td>VARCHAR</td><td>Filter, charts</td></tr>
+        <tr><td><code>all_skills</code></td><td>List (;-delimited)</td><td>TF-IDF vectorization, skill matching</td></tr>
+        <tr><td><code>annual_salary_mid_usd</code></td><td>DOUBLE</td><td>Display, salary charts</td></tr>
+        <tr><td><code>source_url</code></td><td>VARCHAR</td><td>Direct link to posting</td></tr>
+        <tr><td><code>date_posted</code></td><td>VARCHAR</td><td>Display</td></tr>
+        <tr><td><code>city</code></td><td>VARCHAR</td><td>Display</td></tr>
+      </tbody>
+    </table>
+    <div class="callout callout-yellow">
+      <strong>Salary Warning:</strong> Only 7.55% of postings disclose salary. These are non-random (biased toward pay-transparency jurisdictions). Salary figures in charts represent disclosed postings only, not the full market.
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <h2><span class="num">05</span> System Architecture</h2>
+    <p>The application follows a single-tier architecture — all processing, ML inference, and UI rendering occur within a single Streamlit Python process on the host machine. No external API calls, databases, or cloud services are required at runtime.</p>
+    <table>
+      <thead><tr><th>Layer</th><th>Component</th><th>Technology</th></tr></thead>
+      <tbody>
+        <tr><td>Data Layer</td><td>Static CSV dataset loaded at startup</td><td>Pandas, <code>@st.cache_data</code></td></tr>
+        <tr><td>ML Layer</td><td>TF-IDF vectorizer + cosine similarity engine</td><td>scikit-learn, NumPy, <code>@st.cache_resource</code></td></tr>
+        <tr><td>Application Layer</td><td>Recommendation logic, filters, session state</td><td>Python 3.14</td></tr>
+        <tr><td>Presentation Layer</td><td>Web UI, charts, job cards</td><td>Streamlit, HTML/CSS (injected)</td></tr>
+        <tr><td>Client</td><td>Web browser</td><td>Any modern browser (Chrome, Firefox, Edge)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div class="section">
+    <h2><span class="num">06</span> ML / NLP Pipeline</h2>
+    <div class="pipeline">
+      <div class="pipe-step">Load CSV</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">Preprocess Skills</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">TF-IDF Fit</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">Job Matrix (36K x 5K)</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">User Vector</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">Cosine Similarity</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">Apply Filters</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">Ranked Results</div>
+    </div>
+
+    <h4>Step 1 — Data Preprocessing</h4>
+    <ul>
+      <li>Skill list columns (stored as <code>"; "</code>-delimited strings) are parsed into Python lists.</li>
+      <li>Null values in filter columns are filled with sentinel strings (<code>"Not Specified"</code>, <code>"unknown"</code>).</li>
+      <li>Each job's <code>all_skills</code> list is joined into a single whitespace-separated string with spaces inside skill names replaced by underscores (e.g., <code>"Large Language Models"</code> becomes <code>"Large_Language_Models"</code>), ensuring multi-word skills are treated as single tokens.</li>
+    </ul>
+
+    <h4>Step 2 — TF-IDF Vectorization</h4>
+    <ul>
+      <li><strong>Algorithm:</strong> Term Frequency–Inverse Document Frequency (TF-IDF)</li>
+      <li><strong>n-gram range:</strong> (1, 2) — captures both unigrams and bigrams</li>
+      <li><strong>min_df:</strong> 2 — ignores skills appearing in fewer than 2 postings</li>
+      <li><strong>max_features:</strong> 5,000 — vocabulary size cap for performance</li>
+      <li><strong>Output:</strong> Sparse matrix of shape (36,250 x 5,000)</li>
+      <li>The vectorizer is built once and cached via <code>@st.cache_resource</code></li>
+    </ul>
+
+    <h4>Step 3 — User Query Vectorization</h4>
+    <ul>
+      <li>User-selected skills are preprocessed identically (spaces replaced with underscores) and joined into a single string.</li>
+      <li>The same fitted TF-IDF vectorizer transforms this string into a (1 x 5,000) query vector.</li>
+    </ul>
+
+    <h4>Step 4 — Cosine Similarity Scoring</h4>
+    <ul>
+      <li><strong>Formula:</strong> similarity = (A dot B) / (norm(A) x norm(B))</li>
+      <li>Computed between the user vector and all 36,250 job vectors simultaneously using <code>sklearn.metrics.pairwise.cosine_similarity</code>.</li>
+      <li>Returns a score in [0, 1]: 1.0 = perfect match, 0.0 = no overlap.</li>
+    </ul>
+
+    <h4>Step 5 — Hard Filtering</h4>
+    <ul>
+      <li>A Boolean mask is constructed from the user's selected filters (seniority, work arrangement, country, job category).</li>
+      <li>Similarity scores are only ranked within the filtered subset.</li>
+      <li>Selecting "All" disables the corresponding filter.</li>
+    </ul>
+
+    <h4>Step 6 — Matched Skill Extraction</h4>
+    <ul>
+      <li>For each top-N result, the intersection of the user's selected skills and the job's <code>all_skills</code> list is computed (case-insensitive).</li>
+      <li>Matched skills are highlighted in green on the job card for explainability.</li>
+    </ul>
+  </div>
+
+  
+  <div class="section">
+    <h2><span class="num">07</span> Functional Requirements</h2>
+
+    <h3>FR-1: Recommendation Engine <span class="badge b-must">MUST HAVE</span></h3>
+    <div class="req"><div class="req-id">FR-1.1</div><div class="req-body"><strong>Skill Input</strong><span>The system shall allow users to select one or more skills from a searchable multiselect dropdown populated from the dataset's canonical skill vocabulary (466+ skills).</span></div></div>
+    <div class="req"><div class="req-id">FR-1.2</div><div class="req-body"><strong>Quick-Pick Presets</strong><span>The system shall provide four quick-add skill group buttons: ML/DL Stack, Data Stack, LLM/GenAI, MLOps/Cloud.</span></div></div>
+    <div class="req"><div class="req-id">FR-1.3</div><div class="req-body"><strong>TF-IDF Matching</strong><span>The system shall vectorize user skills using a pre-fitted TF-IDF model and compute cosine similarity against all job vectors.</span></div></div>
+    <div class="req"><div class="req-id">FR-1.4</div><div class="req-body"><strong>Match Score</strong><span>Each result shall display a percentage match score (0-100%) derived from cosine similarity.</span></div></div>
+    <div class="req"><div class="req-id">FR-1.5</div><div class="req-body"><strong>Skill Highlighting</strong><span>Each result card shall highlight which of the user's skills matched the job's skill list.</span></div></div>
+    <div class="req"><div class="req-id">FR-1.6</div><div class="req-body"><strong>Result Count</strong><span>The user shall be able to control the number of results returned (5 to 50) via a slider.</span></div></div>
+    <div class="req"><div class="req-id">FR-1.7</div><div class="req-body"><strong>Clear Skills</strong><span>A clear button shall reset all selected skills and re-render the page.</span></div></div>
+
+    <h3>FR-2: Filters <span class="badge b-must">MUST HAVE</span></h3>
+    <div class="req"><div class="req-id">FR-2.1</div><div class="req-body"><strong>Seniority Filter</strong><span>Filter by: intern, entry, mid, senior, lead, executive, Not Specified, or All.</span></div></div>
+    <div class="req"><div class="req-id">FR-2.2</div><div class="req-body"><strong>Work Arrangement Filter</strong><span>Filter by: remote, hybrid, onsite, unknown, or All.</span></div></div>
+    <div class="req"><div class="req-id">FR-2.3</div><div class="req-body"><strong>Country Filter</strong><span>Filter by any of the 39 countries present in the dataset, or All.</span></div></div>
+    <div class="req"><div class="req-id">FR-2.4</div><div class="req-body"><strong>Job Category Filter</strong><span>Filter by any of the 17 AI job categories (Data Science, MLOps, Generative AI, etc.), or All.</span></div></div>
+    <div class="req"><div class="req-id">FR-2.5</div><div class="req-body"><strong>Combined Filters</strong><span>All active filters shall be applied simultaneously as a logical AND before ranking results.</span></div></div>
+
+    <h3>FR-3: Job Card Display <span class="badge b-must">MUST HAVE</span></h3>
+    <div class="req"><div class="req-id">FR-3.1</div><div class="req-body"><strong>Job Information</strong><span>Each card shall show: rank, title, company, city + country, job category badge, seniority badge, work arrangement badge.</span></div></div>
+    <div class="req"><div class="req-id">FR-3.2</div><div class="req-body"><strong>Salary</strong><span>Display annualized USD salary if disclosed; otherwise show "Salary not disclosed".</span></div></div>
+    <div class="req"><div class="req-id">FR-3.3</div><div class="req-body"><strong>Source Link</strong><span>Each card shall provide a direct link to the original job advertisement via <code>source_url</code>.</span></div></div>
+    <div class="req"><div class="req-id">FR-3.4</div><div class="req-body"><strong>Skill Chips</strong><span>Up to 8 skills from the job shall be displayed as color-coded badges (blue=tech, yellow=soft, cyan=cloud, green=other).</span></div></div>
+
+    <h3>FR-4: Market Insights Dashboard <span class="badge b-must">MUST HAVE</span></h3>
+    <div class="req"><div class="req-id">FR-4.1</div><div class="req-body"><strong>KPI Metrics</strong><span>Display: total job postings, countries covered, unique companies, unique skills.</span></div></div>
+    <div class="req"><div class="req-id">FR-4.2</div><div class="req-body"><strong>Top Countries Chart</strong><span>Bar chart of top 10 countries by job count.</span></div></div>
+    <div class="req"><div class="req-id">FR-4.3</div><div class="req-body"><strong>Category Distribution Chart</strong><span>Bar chart of top 10 job categories by count.</span></div></div>
+    <div class="req"><div class="req-id">FR-4.4</div><div class="req-body"><strong>Work Arrangement Chart</strong><span>Bar chart showing remote vs. hybrid vs. onsite distribution.</span></div></div>
+    <div class="req"><div class="req-id">FR-4.5</div><div class="req-body"><strong>Seniority Distribution Chart</strong><span>Bar chart showing distribution across seniority levels.</span></div></div>
+    <div class="req"><div class="req-id">FR-4.6</div><div class="req-body"><strong>Top 20 Skills Chart</strong><span>Bar chart of the 20 most frequently mentioned skills across all postings.</span></div></div>
+    <div class="req"><div class="req-id">FR-4.7</div><div class="req-body"><strong>Salary Distribution Chart</strong><span>Bar chart of salary buckets for disclosed postings, with a bias warning note.</span></div></div>
+
+    <h3>FR-5: Job Browser <span class="badge b-must">MUST HAVE</span></h3>
+    <div class="req"><div class="req-id">FR-5.1</div><div class="req-body"><strong>Full-Text Search</strong><span>Free-text search over job title and company name fields (case-insensitive substring match).</span></div></div>
+    <div class="req"><div class="req-id">FR-5.2</div><div class="req-body"><strong>Category &amp; Country Filters</strong><span>Dropdown filters for job category and country on the browse tab.</span></div></div>
+    <div class="req"><div class="req-id">FR-5.3</div><div class="req-body"><strong>Results Table</strong><span>Display up to 500 matching jobs in a sortable, scrollable dataframe with key columns including title, company, category, seniority, work arrangement, country, date posted, salary, and URL.</span></div></div>
+  </div>
+
+  
+  <div class="section">
+    <h2><span class="num">08</span> Non-Functional Requirements</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Category</th><th>Requirement</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>NFR-1</td><td>Performance</td><td>Initial data load &amp; TF-IDF build time</td><td>Under 15 seconds on first load; cached thereafter</td></tr>
+        <tr><td>NFR-2</td><td>Performance</td><td>Recommendation query response time</td><td>Under 3 seconds for any filter combination</td></tr>
+        <tr><td>NFR-3</td><td>Performance</td><td>Market insights chart rendering</td><td>Under 1 second</td></tr>
+        <tr><td>NFR-4</td><td>Reliability</td><td>No crash on empty skill selection</td><td>Graceful warning message displayed</td></tr>
+        <tr><td>NFR-5</td><td>Reliability</td><td>No crash when filters return 0 results</td><td>Graceful empty-state message displayed</td></tr>
+        <tr><td>NFR-6</td><td>Reliability</td><td>Session state sanitization</td><td>Invalid/stale skill values auto-removed before widget render</td></tr>
+        <tr><td>NFR-7</td><td>Usability</td><td>Skill discovery</td><td>Quick-pick presets enable skill selection in 1 click</td></tr>
+        <tr><td>NFR-8</td><td>Usability</td><td>Explainability</td><td>Matched skills shown per result; score ring visible at a glance</td></tr>
+        <tr><td>NFR-9</td><td>Portability</td><td>No external API or internet dependency</td><td>All data and ML runs fully offline</td></tr>
+        <tr><td>NFR-10</td><td>Maintainability</td><td>Caching strategy</td><td>Data and model objects cached at module level; reloads only on code change</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div class="section">
+    <h2><span class="num">09</span> UI / UX Specification</h2>
+
+    <h3>Visual Theme</h3>
+    <table>
+      <thead><tr><th>Property</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Color scheme</td><td>Dark-tech: background #0a0e1a, surface #111827</td></tr>
+        <tr><td>Primary accent</td><td>#6366f1 (indigo), secondary #06b6d4 (cyan)</td></tr>
+        <tr><td>Font</td><td>Inter (UI), JetBrains Mono (code / IDs)</td></tr>
+        <tr><td>Card style</td><td>Rounded corners (14px), left color-stripe border, hover lift effect</td></tr>
+        <tr><td>Score ring</td><td>Circular badge: green (60%+), yellow (30-60%), indigo (under 30%)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Layout Structure</h3>
+    <ul>
+      <li><strong>Hero Banner</strong> — App title, tagline, dataset stats</li>
+      <li><strong>Tab 1 — Get Recommendations:</strong> Two-column layout. Left panel (profile and filters), right panel (results).</li>
+      <li><strong>Tab 2 — Market Insights:</strong> KPI row + 2x2 chart grid + top skills chart + salary chart.</li>
+      <li><strong>Tab 3 — Browse All Jobs:</strong> Search bar + filter row + scrollable dataframe.</li>
+    </ul>
+
+    <h3>Skill Badge Color Coding</h3>
+    <table>
+      <thead><tr><th>Color</th><th>Skill Type</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge b-blue">Blue</span></td><td>Programming &amp; Technical</td><td>Python, SQL, PyTorch, TensorFlow</td></tr>
+        <tr><td><span class="badge b-should">Yellow</span></td><td>Soft Skills</td><td>Communication, Leadership, Collaboration</td></tr>
+        <tr><td><span class="badge" style="background:#cffafe;color:#164e63">Cyan</span></td><td>Cloud &amp; Infrastructure</td><td>AWS, Azure, GCP</td></tr>
+        <tr><td><span class="badge b-nice">Green</span></td><td>Other / AI-specific</td><td>RAG, Fine-tuning, LangChain</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div class="section">
+    <h2><span class="num">10</span> Technology Stack</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Library / Tool</th><th>Version</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Language</td><td>Python</td><td>3.14</td><td>Primary application language</td></tr>
+        <tr><td>Web Framework</td><td>Streamlit</td><td>Latest</td><td>UI rendering, state management, charts</td></tr>
+        <tr><td>Data Processing</td><td>Pandas</td><td>Latest</td><td>CSV loading, filtering, aggregations</td></tr>
+        <tr><td>Numerical</td><td>NumPy</td><td>Latest</td><td>Array operations, top-N sorting</td></tr>
+        <tr><td>ML / NLP</td><td>scikit-learn</td><td>Latest</td><td>TF-IDF vectorization, cosine similarity</td></tr>
+        <tr><td>Dataset</td><td>ai_jobs.csv</td><td>v0.2.0</td><td>36,250 real AI job postings (CC0 1.0)</td></tr>
+        <tr><td>Styling</td><td>HTML/CSS (inline)</td><td>—</td><td>Custom dark-tech UI via st.markdown</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div class="section">
+    <h2><span class="num">11</span> Data Flow</h2>
+    <ol>
+      <li><strong>App Startup:</strong> <code>ai_jobs.csv</code> is loaded into a Pandas DataFrame and cached.</li>
+      <li><strong>Preprocessing:</strong> Skill list columns are parsed; a <code>skill_text</code> column is derived per job.</li>
+      <li><strong>Model Build:</strong> <code>TfidfVectorizer</code> is fitted on all 36,250 <code>skill_text</code> values; the resulting sparse matrix is cached.</li>
+      <li><strong>User Input:</strong> User selects skills and filters via sidebar widgets; session state persists selections across re-renders.</li>
+      <li><strong>Inference:</strong> User skill string is transformed by the fitted vectorizer; cosine similarity is computed against the full matrix; a Boolean mask is applied for filters; top-N indices and scores are returned.</li>
+      <li><strong>Output:</strong> Result rows are looked up from the DataFrame and rendered as job cards with score, matched skills, metadata, and source URL.</li>
+    </ol>
+  </div>
+
+  
+  <div class="section">
+    <h2><span class="num">12</span> Constraints &amp; Limitations</h2>
+    <div class="callout callout-red">
+      <strong>Salary Data:</strong> Only 7.55% of postings disclose salary. Salary charts and displayed figures are biased toward pay-transparent jurisdictions and cannot be treated as representative market data.
+    </div>
+    <div class="callout callout-yellow">
+      <strong>Geographic Bias:</strong> 39.3% of postings are from the US. China, most of Africa, and Latin America are substantially under-represented because employers in those regions use different ATS platforms.
+    </div>
+    <ul style="margin-top:.8rem">
+      <li>Dataset is a static single snapshot — no longitudinal history. Trends cannot be inferred.</li>
+      <li>Seniority and job category are inferred from job title — nulls where titles state no level.</li>
+      <li>No verbatim advertisement text is included; <code>source_url</code> must be used to read originals.</li>
+      <li>Recommendation quality depends on the completeness of <code>all_skills</code> extraction in the source data.</li>
+      <li>The TF-IDF approach does not understand semantic similarity — "PyTorch" and "deep learning framework" are treated as unrelated terms.</li>
+      <li>Application is single-user (no concurrent multi-session support beyond Streamlit defaults).</li>
+    </ul>
+  </div>
+
+  
+  <div class="section">
+    <h2><span class="num">13</span> Assumptions</h2>
+    <ul>
+      <li>The dataset file <code>ai_jobs.csv</code> is available at the configured path and is not moved or modified during runtime.</li>
+      <li>Python 3.10+ is installed with Streamlit, Pandas, NumPy, and scikit-learn available in the environment.</li>
+      <li>The host machine has sufficient RAM to hold the full DataFrame (~36K rows) and the TF-IDF sparse matrix in memory simultaneously (~200–400 MB estimated).</li>
+      <li>Users understand that the match score reflects skill overlap, not suitability, compensation fit, or cultural fit.</li>
+      <li>Canonical skill names in quick-pick presets exactly match names present in the dataset's <code>all_skills</code> column.</li>
+    </ul>
+  </div>
+
+  
+  <div class="section">
+    <h2><span class="num">14</span> Future Enhancements</h2>
+    <table>
+      <thead><tr><th>Priority</th><th>Enhancement</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge b-must">High</span></td><td>Sentence-BERT Matching</td><td>Replace TF-IDF with transformer embeddings (e.g., all-MiniLM-L6-v2) for semantic similarity</td></tr>
+        <tr><td><span class="badge b-must">High</span></td><td>Resume PDF Upload</td><td>Extract skills automatically from an uploaded resume using spaCy NER</td></tr>
+        <tr><td><span class="badge b-should">Medium</span></td><td>Salary Prediction Model</td><td>XGBoost regression on disclosed salary subset with bias disclaimer</td></tr>
+        <tr><td><span class="badge b-should">Medium</span></td><td>Skill Gap Analyzer</td><td>Show which skills the user lacks for top-matched jobs</td></tr>
+        <tr><td><span class="badge b-should">Medium</span></td><td>Skill Co-occurrence Graph</td><td>NetworkX graph showing which skills frequently appear together</td></tr>
+        <tr><td><span class="badge b-nice">Low</span></td><td>Live Data Feed</td><td>Scheduled scraping from open ATS APIs to keep data fresh</td></tr>
+        <tr><td><span class="badge b-nice">Low</span></td><td>User Profiles</td><td>Save skill profiles locally using browser localStorage or SQLite</td></tr>
+        <tr><td><span class="badge b-nice">Low</span></td><td>Email Alerts</td><td>Notify user when new jobs matching their profile are posted</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div class="footer">
+    AI Job Recommender System — Software Requirements Document v1.0 — December 2026
+    <br />Made with IBM Bob
+  </div>
+
+</div>
+</body>
+</html>

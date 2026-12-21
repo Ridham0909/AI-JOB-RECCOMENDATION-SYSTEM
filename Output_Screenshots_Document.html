@@ -1,0 +1,1140 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AI Job Recommender — Output Screenshots Document</title>
+<style>
+  :root{
+    --app-bg:#0a0e1a; --app-surface:#111827; --app-surface2:#1a2235;
+    --app-border:#1f2d45; --accent:#6366f1; --accent2:#8b5cf6;
+    --cyan:#06b6d4; --green:#10b981; --yellow:#f59e0b; --red:#ef4444;
+    --app-text:#e2e8f0; --app-muted:#64748b;
+    --doc-bg:#f4f6f9; --doc-text:#1a202c; --doc-muted:#64748b;
+    --doc-border:#e2e8f0; --doc-accent:#3b82f6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,"Segoe UI",system-ui,sans-serif;
+    background:var(--doc-bg); color:var(--doc-text);
+    font-size:14px; line-height:1.6;
+  }
+
+  /* ── DOC WRAPPER ── */
+  .doc{max-width:900px;margin:0 auto;padding:2rem 1rem 4rem;}
+
+  /* ── COVER PAGE ── */
+  .cover{
+    background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#0f1f3d 100%);
+    border-radius:16px; padding:3.5rem 3rem 3rem;
+    color:#fff; margin-bottom:2.5rem; text-align:center;
+  }
+  .cover-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#93c5fd;margin-bottom:.8rem;}
+  .cover h1{font-size:2.4rem;font-weight:900;line-height:1.2;margin-bottom:.6rem;}
+  .cover h1 em{color:#93c5fd;font-style:normal;}
+  .cover-sub{font-size:1rem;color:#c7d2fe;margin-bottom:1.8rem;}
+  .cover-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:2rem;}
+  .cpill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:.25rem .85rem;font-size:.77rem;color:#e0e7ff;}
+  .cover-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem;}
+  .cstat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.8rem .5rem;}
+  .cstat-val{font-size:1.4rem;font-weight:800;color:#fff;}
+  .cstat-lbl{font-size:.72rem;color:#94a3b8;margin-top:.2rem;}
+
+  /* ── SECTION HEADERS ── */
+  .sec-header{
+    background:#fff; border:1px solid var(--doc-border);
+    border-left:5px solid var(--doc-accent);
+    border-radius:0 10px 10px 0;
+    padding:1rem 1.4rem; margin:2.5rem 0 1.2rem;
+    display:flex;align-items:center;gap:.8rem;
+  }
+  .sec-num{
+    background:var(--doc-accent);color:#fff;
+    font-size:.75rem;font-weight:800;
+    padding:.25rem .6rem;border-radius:6px;white-space:nowrap;
+  }
+  .sec-title{font-size:1.1rem;font-weight:700;color:var(--doc-text);}
+  .sec-desc{font-size:.85rem;color:var(--doc-muted);margin-top:.15rem;}
+
+  /* ── ANNOTATION WRAPPER ── */
+  .screen-wrap{
+    background:#fff;border:1px solid var(--doc-border);
+    border-radius:14px;overflow:hidden;margin-bottom:1.5rem;
+    box-shadow:0 2px 12px rgba(0,0,0,.07);
+  }
+  .screen-label{
+    background:var(--doc-bg);border-bottom:1px solid var(--doc-border);
+    padding:.6rem 1.2rem;font-size:.8rem;font-weight:600;
+    color:var(--doc-muted);display:flex;align-items:center;gap:.5rem;
+  }
+  .screen-label .dot{width:10px;height:10px;border-radius:50%;}
+  .dot-red{background:#ef4444;} .dot-yellow{background:#f59e0b;} .dot-green{background:#10b981;}
+  .screen-body{padding:1.2rem 1.4rem;}
+
+  /* ── ANNOTATION CALLOUTS ── */
+  .annotations{padding:1rem 1.4rem 1.4rem;background:#fafbfc;border-top:1px dashed var(--doc-border);}
+  .ann-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--doc-muted);margin-bottom:.6rem;}
+  .ann-item{display:flex;gap:.6rem;margin:.35rem 0;font-size:.83rem;}
+  .ann-num{background:var(--doc-accent);color:#fff;font-size:.68rem;font-weight:700;min-width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem;}
+  .ann-text{color:var(--doc-text);}
+
+  /* ── SIMULATED APP COMPONENTS ── */
+  /* Hero */
+  .sim-hero{
+    background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#0f172a 100%);
+    border:1px solid #1f2d45;border-radius:16px;
+    padding:1.8rem 2rem;text-align:center;margin-bottom:1rem;
+  }
+  .sim-hero h1{font-size:1.6rem;font-weight:800;color:#fff;}
+  .sim-hero h1 span{background:linear-gradient(90deg,#6366f1,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .sim-hero p{color:#64748b;font-size:.85rem;margin-top:.4rem;}
+
+  /* Tabs */
+  .sim-tabs{display:flex;gap:.4rem;background:#1a2235;border:1px solid #1f2d45;border-radius:10px;padding:.3rem;margin-bottom:1rem;}
+  .sim-tab{flex:1;text-align:center;padding:.4rem .6rem;border-radius:7px;font-size:.8rem;font-weight:500;color:#64748b;cursor:pointer;}
+  .sim-tab.active{background:#6366f1;color:#fff;}
+
+  /* Layout columns */
+  .sim-row{display:flex;gap:1rem;}
+  .sim-col-left{width:220px;flex-shrink:0;}
+  .sim-col-right{flex:1;min-width:0;}
+  .sim-col-half{flex:1;}
+
+  /* Sidebar panel */
+  .sim-panel{background:#111827;border:1px solid #1f2d45;border-radius:12px;padding:1rem;}
+  .sim-panel-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6366f1;margin-bottom:.7rem;}
+
+  /* Quick pick buttons */
+  .sim-qpick{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.8rem;}
+  .sim-btn{
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    color:#fff;border:none;border-radius:8px;
+    padding:.4rem .5rem;font-size:.72rem;font-weight:600;text-align:center;
+  }
+  .sim-btn-ghost{
+    background:#1a2235;border:1px solid #1f2d45;
+    color:#94a3b8;border-radius:8px;
+    padding:.4rem .5rem;font-size:.72rem;text-align:center;
+  }
+
+  /* Skill chips in multiselect */
+  .sim-multisel{background:#1a2235;border:1px solid #1f2d45;border-radius:8px;padding:.5rem .7rem;min-height:38px;}
+  .sim-chip{display:inline-flex;align-items:center;gap:.3rem;background:#6366f115;border:1px solid #6366f130;border-radius:20px;padding:.15rem .55rem;font-size:.72rem;color:#a5b4fc;margin:.1rem;}
+  .sim-chip-x{color:#6366f1;font-size:.8rem;}
+
+  /* Filter labels */
+  .sim-label{font-size:.74rem;font-weight:600;color:#94a3b8;margin:.6rem 0 .2rem;}
+  .sim-select{background:#1a2235;border:1px solid #1f2d45;border-radius:7px;padding:.35rem .6rem;font-size:.77rem;color:#e2e8f0;width:100%;}
+  .sim-slider{width:100%;margin:.3rem 0;}
+  .sim-run-btn{
+    width:100%;background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    color:#fff;border:none;border-radius:8px;
+    padding:.55rem;font-size:.85rem;font-weight:700;margin-top:.5rem;
+    box-shadow:0 4px 15px rgba(99,102,241,.35);
+  }
+  .sim-clear-btn{
+    width:100%;background:#1a2235;border:1px solid #1f2d45;
+    color:#94a3b8;border-radius:8px;padding:.4rem;font-size:.8rem;margin-top:.4rem;
+  }
+
+  /* Metric row */
+  .sim-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:.8rem;}
+  .sim-metric{background:#1a2235;border:1px solid #1f2d45;border-radius:10px;padding:.7rem .8rem;}
+  .sim-metric-label{font-size:.68rem;color:#64748b;text-transform:uppercase;letter-spacing:.06em;}
+  .sim-metric-val{font-size:1.1rem;font-weight:800;color:#fff;margin-top:.1rem;}
+  .sim-metric-delta{font-size:.7rem;color:#10b981;margin-top:.1rem;}
+
+  /* Job card */
+  .sim-card{
+    background:#1a2235;border:1px solid #1f2d45;border-radius:14px;
+    padding:1rem 1.2rem;margin-bottom:.7rem;position:relative;overflow:hidden;
+  }
+  .sim-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#6366f1,#06b6d4);border-radius:4px 0 0 4px;}
+  .sim-card-row{display:flex;justify-content:space-between;align-items:flex-start;}
+  .sim-card-title{font-size:.95rem;font-weight:700;color:#fff;}
+  .sim-card-company{font-size:.82rem;color:#06b6d4;font-weight:500;margin-top:.2rem;}
+  .sim-card-meta{font-size:.75rem;color:#64748b;margin-top:.4rem;}
+  .score-ring{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0;}
+  .score-high{background:rgba(16,185,129,.2);border:2.5px solid #10b981;color:#10b981;}
+  .score-mid{background:rgba(245,158,11,.18);border:2.5px solid #f59e0b;color:#f59e0b;}
+  .score-low{background:rgba(99,102,241,.18);border:2.5px solid #6366f1;color:#818cf8;}
+
+  /* Badges */
+  .badge{display:inline-block;padding:.17rem .55rem;border-radius:20px;font-size:.7rem;font-weight:600;margin:.12rem .1rem 0 0;}
+  .b-blue{background:rgba(99,102,241,.18);color:#818cf8;border:1px solid rgba(99,102,241,.3);}
+  .b-green{background:rgba(16,185,129,.18);color:#10b981;border:1px solid rgba(16,185,129,.3);}
+  .b-yellow{background:rgba(245,158,11,.15);color:#f59e0b;border:1px solid rgba(245,158,11,.3);}
+  .b-cyan{background:rgba(6,182,212,.15);color:#06b6d4;border:1px solid rgba(6,182,212,.3);}
+  .b-red{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.3);}
+  .matched-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#10b981;margin-top:.5rem;}
+
+  /* Section header inside app */
+  .sim-sec{font-size:.82rem;font-weight:700;color:#fff;padding:.3rem 0 .6rem;border-bottom:1px solid #1f2d45;margin-bottom:.7rem;}
+  .sim-sec span{color:#6366f1;}
+
+  /* Charts (SVG bar charts) */
+  .sim-chart-wrap{background:#111827;border:1px solid #1f2d45;border-radius:12px;padding:1rem;}
+  .sim-chart-title{font-size:.8rem;font-weight:700;color:#fff;margin-bottom:.8rem;}
+  .bar-row{display:flex;align-items:center;gap:.5rem;margin:.3rem 0;}
+  .bar-lbl{font-size:.7rem;color:#94a3b8;width:120px;text-align:right;flex-shrink:0;}
+  .bar-lbl-sm{width:80px;}
+  .bar-track{flex:1;background:#1f2d45;border-radius:4px;height:14px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:4px;}
+  .bar-val{font-size:.7rem;color:#94a3b8;width:50px;flex-shrink:0;}
+
+  /* KPI stat cards */
+  .sim-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:.8rem;}
+  .sim-kpi{background:#1a2235;border:1px solid #1f2d45;border-radius:10px;padding:.7rem .8rem;text-align:center;}
+  .sim-kpi-val{font-size:1.3rem;font-weight:800;color:#fff;}
+  .sim-kpi-lbl{font-size:.68rem;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin-top:.2rem;}
+
+  /* Browse table */
+  .sim-table{width:100%;border-collapse:collapse;font-size:.75rem;}
+  .sim-table th{background:#111827;color:#64748b;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;padding:.5rem .6rem;border-bottom:1px solid #1f2d45;text-align:left;}
+  .sim-table td{padding:.45rem .6rem;border-bottom:1px solid #1a2235;color:#94a3b8;vertical-align:middle;}
+  .sim-table tr:hover td{background:#1a2235;}
+  .sim-link{color:#818cf8;font-size:.7rem;}
+
+  /* Search bar */
+  .sim-search{display:flex;gap:.6rem;margin-bottom:.8rem;}
+  .sim-input{flex:2;background:#1a2235;border:1px solid #1f2d45;border-radius:8px;padding:.4rem .7rem;color:#e2e8f0;font-size:.8rem;}
+  .sim-select-sm{flex:1;background:#1a2235;border:1px solid #1f2d45;border-radius:8px;padding:.4rem .6rem;color:#e2e8f0;font-size:.8rem;}
+
+  /* Empty state */
+  .sim-empty{text-align:center;padding:2.5rem 1rem;color:#334155;}
+  .sim-empty-icon{font-size:3rem;margin-bottom:.6rem;}
+  .sim-empty-title{font-size:1rem;font-weight:700;color:#94a3b8;}
+  .sim-empty-sub{font-size:.8rem;color:#475569;margin-top:.3rem;}
+
+  /* Info box */
+  .sim-info{background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);border-radius:8px;padding:.6rem .9rem;font-size:.8rem;color:#a5b4fc;margin:.5rem 0;}
+  .sim-warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:.6rem .9rem;font-size:.8rem;color:#fcd34d;margin:.5rem 0;}
+
+  /* Footer */
+  .sim-footer{text-align:center;color:#334155;font-size:.7rem;padding:.7rem 0;border-top:1px solid #1f2d45;margin-top:.5rem;}
+
+  /* DOC META */
+  .doc-info-bar{
+    background:#fff;border:1px solid var(--doc-border);border-radius:10px;
+    padding:.8rem 1.2rem;margin-bottom:2rem;
+    display:flex;flex-wrap:wrap;gap:1.5rem;font-size:.82rem;color:var(--doc-muted);
+  }
+  .doc-info-bar strong{color:var(--doc-text);}
+
+  /* Page break hint */
+  .page-hint{text-align:center;font-size:.72rem;color:#cbd5e1;padding:.4rem 0;letter-spacing:.05em;text-transform:uppercase;margin:1rem 0;}
+
+  /* Feature table */
+  .feat-table{width:100%;border-collapse:collapse;font-size:.83rem;margin-bottom:1rem;}
+  .feat-table th{background:#f7f8fa;border:1px solid var(--doc-border);padding:.5rem .75rem;text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--doc-muted);}
+  .feat-table td{border:1px solid var(--doc-border);padding:.45rem .75rem;vertical-align:top;}
+  .feat-table tr:nth-child(even) td{background:#fafafa;}
+  .tick{color:#059669;font-weight:700;} .cross{color:#dc2626;}
+
+  /* DOC FOOTER */
+  .doc-footer{text-align:center;color:var(--doc-muted);font-size:.78rem;padding:1.5rem 0 .5rem;border-top:1px solid var(--doc-border);margin-top:3rem;}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<!-- ════════════════════════════════════════════════════
+     COVER PAGE
+════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-eyebrow">Output Screenshots &amp; Example Results Document</div>
+  <h1>AI Job <em>Recommender</em> System</h1>
+  <div class="cover-sub">Complete walkthrough of every screen, feature, and example output</div>
+  <div class="cover-pills">
+    <span class="cpill">Version 1.0</span>
+    <span class="cpill">December 2026</span>
+    <span class="cpill">SEM 6 Internship Project</span>
+    <span class="cpill">Python · Streamlit · scikit-learn · TF-IDF NLP</span>
+  </div>
+  <div class="cover-stats">
+    <div class="cstat"><div class="cstat-val">36,250</div><div class="cstat-lbl">Job Postings</div></div>
+    <div class="cstat"><div class="cstat-val">39</div><div class="cstat-lbl">Countries</div></div>
+    <div class="cstat"><div class="cstat-val">466+</div><div class="cstat-lbl">Skills</div></div>
+    <div class="cstat"><div class="cstat-val">3</div><div class="cstat-lbl">App Tabs</div></div>
+  </div>
+</div>
+
+<!-- Document meta bar -->
+<div class="doc-info-bar">
+  <span><strong>Project:</strong> AI Job Recommender System</span>
+  <span><strong>Framework:</strong> Streamlit (Python)</span>
+  <span><strong>ML:</strong> TF-IDF + Cosine Similarity</span>
+  <span><strong>Dataset:</strong> Global AI Job Market Intelligence v0.2.0</span>
+  <span><strong>Sections:</strong> 10 covered</span>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 1 — APP LAUNCH / LOADING SCREEN
+════════════════════════════════════════════════════ -->
+<div class="sec-header">
+  <span class="sec-num">01</span>
+  <div>
+    <div class="sec-title">App Launch &amp; Loading Screen</div>
+    <div class="sec-desc">What users see when the application starts for the first time</div>
+  </div>
+</div>
+
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; localhost:8501 — AI Job Recommender
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1.5rem;">
+    <div style="text-align:center;padding:1.5rem;color:#334155;">
+      <div style="width:48px;height:48px;border:3px solid #6366f1;border-top-color:transparent;border-radius:50%;margin:0 auto .8rem;"></div>
+      <div style="color:#94a3b8;font-size:.88rem;font-weight:600;">&#9889; Loading AI job market data...</div>
+      <div style="color:#334155;font-size:.77rem;margin-top:.4rem;">Building TF-IDF model for 36,250 job postings</div>
+      <div style="margin-top:1rem;background:#1a2235;border-radius:4px;height:6px;overflow:hidden;">
+        <div style="background:linear-gradient(90deg,#6366f1,#06b6d4);height:100%;width:70%;border-radius:4px;"></div>
+      </div>
+    </div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>Spinner indicator</strong> — Streamlit shows a loading spinner while <code>@st.cache_data</code> loads the 36,250-row CSV dataset into memory.</span></div>
+    <div class="ann-item"><span class="ann-num">2</span><span class="ann-text"><strong>TF-IDF build</strong> — The first run also fits the TF-IDF vectorizer and builds the (36,250 × 5,000) sparse matrix, cached via <code>@st.cache_resource</code>.</span></div>
+    <div class="ann-item"><span class="ann-num">3</span><span class="ann-text"><strong>Subsequent loads</strong> — After the first visit, both objects are served from cache instantly — no rebuild needed until the code changes.</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 2 — HERO BANNER
+════════════════════════════════════════════════════ -->
+<div class="sec-header">
+  <span class="sec-num">02</span>
+  <div>
+    <div class="sec-title">Hero Banner</div>
+    <div class="sec-desc">Top-of-page branding bar shown on every tab</div>
+  </div>
+</div>
+
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Hero Banner — always visible
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-hero">
+      <h1>&#129302; AI Job <span>Recommender</span></h1>
+      <p>NLP-powered &nbsp;·&nbsp; 36,250 real job postings &nbsp;·&nbsp; 39 countries &nbsp;·&nbsp; 466-skill vocabulary</p>
+    </div>
+    <div class="sim-tabs">
+      <div class="sim-tab active">&#127919; Get Recommendations</div>
+      <div class="sim-tab">&#128202; Market Insights</div>
+      <div class="sim-tab">&#128193; Browse All Jobs</div>
+    </div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>Hero gradient banner</strong> — Dark indigo gradient with the app title and key dataset stats (postings count, countries, skills).</span></div>
+    <div class="ann-item"><span class="ann-num">2</span><span class="ann-text"><strong>Three-tab navigation</strong> — Get Recommendations, Market Insights, Browse All Jobs. Active tab highlighted in indigo.</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 3 — TAB 1: INPUT PANEL (BEFORE SEARCH)
+════════════════════════════════════════════════════ -->
+<div class="sec-header">
+  <span class="sec-num">03</span>
+  <div>
+    <div class="sec-title">Tab 1 — Recommendation Input Panel</div>
+    <div class="sec-desc">Left sidebar with skill selection, quick-pick buttons, and filters</div>
+  </div>
+</div>
+
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Tab 1 — Get Recommendations (before search)
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-row">
+      <!-- Left Panel -->
+      <div class="sim-col-left">
+        <div class="sim-panel">
+          <div class="sim-panel-title">&#128295; Your Profile</div>
+          <div style="font-size:.74rem;font-weight:600;color:#94a3b8;margin-bottom:.4rem;">Quick-add skill groups</div>
+          <div class="sim-qpick">
+            <div class="sim-btn">&#129504; ML/DL Stack</div>
+            <div class="sim-btn">&#128451;&#65039; Data Stack</div>
+            <div class="sim-btn">&#128161; LLM/GenAI</div>
+            <div class="sim-btn">&#9881;&#65039; MLOps/Cloud</div>
+          </div>
+          <div style="font-size:.74rem;font-weight:600;color:#94a3b8;margin-bottom:.3rem;">Select your skills</div>
+          <div class="sim-multisel" style="min-height:48px;">
+            <span style="color:#475569;font-size:.77rem;">Type to search skills…</span>
+          </div>
+          <div style="border-top:1px solid #1f2d45;margin:.7rem 0;"></div>
+          <div class="sim-panel-title">&#128295; Filters</div>
+          <div class="sim-label">Seniority Level</div>
+          <div class="sim-select">All</div>
+          <div class="sim-label">Work Arrangement</div>
+          <div class="sim-select">All</div>
+          <div class="sim-label">Country</div>
+          <div class="sim-select">All</div>
+          <div class="sim-label">Job Category</div>
+          <div class="sim-select">All</div>
+          <div class="sim-label">Number of results</div>
+          <div style="background:#6366f1;height:3px;border-radius:2px;margin:.4rem 0 .2rem;width:30%;margin-left:0;position:relative;">
+            <div style="width:12px;height:12px;background:#6366f1;border-radius:50%;position:absolute;right:0;top:-4.5px;"></div>
+          </div>
+          <div style="font-size:.7rem;color:#94a3b8;text-align:right;margin-bottom:.5rem;">15</div>
+          <button class="sim-run-btn">&#128640; Find My Jobs</button>
+          <button class="sim-clear-btn">&#128465;&#65039; Clear Skills</button>
+        </div>
+      </div>
+      <!-- Right: empty state -->
+      <div class="sim-col-right">
+        <div class="sim-empty">
+          <div class="sim-empty-icon">&#129302;</div>
+          <div class="sim-empty-title">Select your skills &amp; hit <span style="color:#6366f1;">Find My Jobs</span></div>
+          <div class="sim-empty-sub">The AI will match you using NLP cosine similarity across 36,250 real postings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>Quick-pick buttons (4)</strong> — ML/DL Stack, Data Stack, LLM/GenAI, MLOps/Cloud. Each pre-fills relevant canonical skill names into the multiselect in one click.</span></div>
+    <div class="ann-item"><span class="ann-num">2</span><span class="ann-text"><strong>Skills multiselect</strong> — Searchable dropdown with all 466 canonical skills from the taxonomy. Supports free-text search.</span></div>
+    <div class="ann-item"><span class="ann-num">3</span><span class="ann-text"><strong>Four filters</strong> — Seniority Level, Work Arrangement, Country, Job Category. All default to "All" (no filter).</span></div>
+    <div class="ann-item"><span class="ann-num">4</span><span class="ann-text"><strong>Results slider</strong> — Controls how many top-N results to return (range: 5–50, default: 15).</span></div>
+    <div class="ann-item"><span class="ann-num">5</span><span class="ann-text"><strong>Empty state</strong> — Right panel shows a guiding empty state before the first search.</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 4 — SKILLS SELECTED STATE
+════════════════════════════════════════════════════ -->
+<div class="sec-header">
+  <span class="sec-num">04</span>
+  <div>
+    <div class="sec-title">Skills Selected — LLM/GenAI Quick Pick Example</div>
+    <div class="sec-desc">Input panel after clicking the LLM/GenAI quick-pick button</div>
+  </div>
+</div>
+
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Tab 1 — After clicking "LLM/GenAI" quick pick
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-row">
+      <div class="sim-col-left">
+        <div class="sim-panel">
+          <div class="sim-panel-title">&#128295; Your Profile</div>
+          <div style="font-size:.74rem;font-weight:600;color:#94a3b8;margin-bottom:.4rem;">Quick-add skill groups</div>
+          <div class="sim-qpick">
+            <div class="sim-btn">&#129504; ML/DL Stack</div>
+            <div class="sim-btn">&#128451;&#65039; Data Stack</div>
+            <div class="sim-btn" style="background:#1a2235;border:1px solid #6366f1;color:#818cf8;">&#128161; LLM/GenAI &#10003;</div>
+            <div class="sim-btn">&#9881;&#65039; MLOps/Cloud</div>
+          </div>
+          <div style="font-size:.74rem;font-weight:600;color:#94a3b8;margin-bottom:.3rem;">Select your skills</div>
+          <div class="sim-multisel">
+            <span class="sim-chip">Large Language Models <span class="sim-chip-x">&#10005;</span></span>
+            <span class="sim-chip">LangChain <span class="sim-chip-x">&#10005;</span></span>
+            <span class="sim-chip">LangGraph <span class="sim-chip-x">&#10005;</span></span>
+            <span class="sim-chip">RAG <span class="sim-chip-x">&#10005;</span></span>
+            <span class="sim-chip">Fine-tuning <span class="sim-chip-x">&#10005;</span></span>
+            <span class="sim-chip">Prompt Engineering <span class="sim-chip-x">&#10005;</span></span>
+          </div>
+          <div style="border-top:1px solid #1f2d45;margin:.7rem 0;"></div>
+          <div class="sim-label">Seniority Level</div>
+          <div class="sim-select">senior</div>
+          <div class="sim-label">Work Arrangement</div>
+          <div class="sim-select">remote</div>
+          <div class="sim-label">Country</div>
+          <div class="sim-select">United States</div>
+          <div class="sim-label">Job Category</div>
+          <div class="sim-select">Large Language Models</div>
+          <button class="sim-run-btn">&#128640; Find My Jobs</button>
+          <button class="sim-clear-btn">&#128465;&#65039; Clear Skills</button>
+        </div>
+      </div>
+      <div class="sim-col-right">
+        <div class="sim-info">&#9888; Click "Find My Jobs" to get recommendations matching your 6 selected skills.</div>
+      </div>
+    </div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>Skill chips</strong> — Each selected skill appears as an indigo chip with an × to remove it individually.</span></div>
+    <div class="ann-item"><span class="ann-num">2</span><span class="ann-text"><strong>Active quick-pick</strong> — The LLM/GenAI button shows a checkmark border indicating those skills are loaded.</span></div>
+    <div class="ann-item"><span class="ann-num">3</span><span class="ann-text"><strong>Filters set</strong> — Example shows seniority=senior, work=remote, country=United States, category=Large Language Models.</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 5 — RECOMMENDATION RESULTS
+════════════════════════════════════════════════════ -->
+<div class="sec-header">
+  <span class="sec-num">05</span>
+  <div>
+    <div class="sec-title">Tab 1 — Recommendation Results</div>
+    <div class="sec-desc">Output after clicking "Find My Jobs" — metric summary + ranked job cards</div>
+  </div>
+</div>
+
+<!-- Results summary metrics -->
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Results Summary Metrics
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-metrics">
+      <div class="sim-metric">
+        <div class="sim-metric-label">&#127919; Jobs Found</div>
+        <div class="sim-metric-val">15</div>
+      </div>
+      <div class="sim-metric">
+        <div class="sim-metric-label">&#11088; Top Match</div>
+        <div class="sim-metric-val">87%</div>
+        <div class="sim-metric-delta">&#9650; High confidence</div>
+      </div>
+      <div class="sim-metric">
+        <div class="sim-metric-label">&#128200; Avg Match</div>
+        <div class="sim-metric-val">62%</div>
+      </div>
+      <div class="sim-metric">
+        <div class="sim-metric-label">&#128176; With Salary</div>
+        <div class="sim-metric-val">4</div>
+      </div>
+    </div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>Jobs Found</strong> — Total results after applying all active filters (15 in this example).</span></div>
+    <div class="ann-item"><span class="ann-num">2</span><span class="ann-text"><strong>Top Match %</strong> — Highest cosine similarity score in the result set, converted to percentage.</span></div>
+    <div class="ann-item"><span class="ann-num">3</span><span class="ann-text"><strong>Avg Match %</strong> — Mean cosine similarity across all returned results.</span></div>
+    <div class="ann-item"><span class="ann-num">4</span><span class="ann-text"><strong>With Salary</strong> — Count of results that include disclosed salary information.</span></div>
+  </div>
+</div>
+
+<!-- Job cards -->
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Job Cards — Example Results (Cards 1, 2, 3)
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <!-- Card 1 -->
+    <div class="sim-card">
+      <div class="sim-card-row">
+        <div>
+          <div class="sim-card-title">#1 &nbsp; Senior LLM Engineer</div>
+          <div class="sim-card-company">&#127970; Anthropic &nbsp;·&nbsp; &#128205; San Francisco, United States</div>
+          <div style="margin-top:.4rem;">
+            <span class="badge b-blue">Large Language Models</span>
+            <span class="badge b-yellow">senior</span>
+            <span class="badge b-green">remote</span>
+          </div>
+          <div class="sim-card-meta">&#128176; $245,000 / yr (USD) &nbsp;|&nbsp; &#128197; Posted: 2026-11-14 &nbsp;|&nbsp; &#128279; <span class="sim-link">View Posting &#8599;</span></div>
+        </div>
+        <div class="score-ring score-high">87%</div>
+      </div>
+      <div style="margin-top:.6rem;font-size:.7rem;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.05em;">All Skills</div>
+      <div style="margin-top:.3rem;">
+        <span class="badge b-blue">Python</span><span class="badge b-blue">PyTorch</span>
+        <span class="badge b-blue">Large Language Models</span><span class="badge b-green">RAG</span>
+        <span class="badge b-green">Fine-tuning</span><span class="badge b-green">LangChain</span>
+        <span class="badge b-cyan">AWS</span><span class="badge b-yellow">Collaboration</span>
+      </div>
+      <div class="matched-label">&#10003; Your Matched Skills</div>
+      <div>
+        <span class="badge b-green">&#10003; Large Language Models</span>
+        <span class="badge b-green">&#10003; LangChain</span>
+        <span class="badge b-green">&#10003; RAG</span>
+        <span class="badge b-green">&#10003; Fine-tuning</span>
+        <span class="badge b-green">&#10003; Prompt Engineering</span>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="sim-card">
+      <div class="sim-card-row">
+        <div>
+          <div class="sim-card-title">#2 &nbsp; LLM Research Scientist</div>
+          <div class="sim-card-company">&#127970; OpenAI &nbsp;·&nbsp; &#128205; Remote, United States</div>
+          <div style="margin-top:.4rem;">
+            <span class="badge b-blue">AI Research</span>
+            <span class="badge b-yellow">senior</span>
+            <span class="badge b-green">remote</span>
+          </div>
+          <div class="sim-card-meta">&#128176; $310,000 / yr (USD) &nbsp;|&nbsp; &#128197; Posted: 2026-11-28 &nbsp;|&nbsp; &#128279; <span class="sim-link">View Posting &#8599;</span></div>
+        </div>
+        <div class="score-ring score-high">79%</div>
+      </div>
+      <div style="margin-top:.6rem;font-size:.7rem;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.05em;">All Skills</div>
+      <div style="margin-top:.3rem;">
+        <span class="badge b-blue">Python</span><span class="badge b-blue">PyTorch</span>
+        <span class="badge b-green">Large Language Models</span><span class="badge b-green">RLHF</span>
+        <span class="badge b-green">Fine-tuning</span><span class="badge b-green">Prompt Engineering</span>
+        <span class="badge b-green">Model Evaluation</span><span class="badge b-yellow">Research Publication</span>
+      </div>
+      <div class="matched-label">&#10003; Your Matched Skills</div>
+      <div>
+        <span class="badge b-green">&#10003; Large Language Models</span>
+        <span class="badge b-green">&#10003; Fine-tuning</span>
+        <span class="badge b-green">&#10003; Prompt Engineering</span>
+        <span class="badge b-green">&#10003; RAG</span>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="sim-card">
+      <div class="sim-card-row">
+        <div>
+          <div class="sim-card-title">#3 &nbsp; Generative AI Engineer — Senior</div>
+          <div class="sim-card-company">&#127970; Google DeepMind &nbsp;·&nbsp; &#128205; Remote, United States</div>
+          <div style="margin-top:.4rem;">
+            <span class="badge b-blue">Generative AI</span>
+            <span class="badge b-yellow">senior</span>
+            <span class="badge b-green">remote</span>
+          </div>
+          <div class="sim-card-meta">&#128176; Salary not disclosed &nbsp;|&nbsp; &#128197; Posted: 2026-10-30 &nbsp;|&nbsp; &#128279; <span class="sim-link">View Posting &#8599;</span></div>
+        </div>
+        <div class="score-ring score-high">73%</div>
+      </div>
+      <div style="margin-top:.6rem;font-size:.7rem;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.05em;">All Skills</div>
+      <div style="margin-top:.3rem;">
+        <span class="badge b-blue">Python</span><span class="badge b-green">LangGraph</span>
+        <span class="badge b-green">LangChain</span><span class="badge b-green">Large Language Models</span>
+        <span class="badge b-green">RAG</span><span class="badge b-cyan">GCP</span>
+        <span class="badge b-blue">Docker</span><span class="badge b-yellow">Collaboration</span>
+      </div>
+      <div class="matched-label">&#10003; Your Matched Skills</div>
+      <div>
+        <span class="badge b-green">&#10003; Large Language Models</span>
+        <span class="badge b-green">&#10003; LangChain</span>
+        <span class="badge b-green">&#10003; LangGraph</span>
+        <span class="badge b-green">&#10003; RAG</span>
+      </div>
+    </div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>Score ring</strong> — Circular badge shows match %. Green = 60%+, Yellow = 30–60%, Indigo = below 30%.</span></div>
+    <div class="ann-item"><span class="ann-num">2</span><span class="ann-text"><strong>Left color stripe</strong> — Each card has an indigo-to-cyan gradient left border indicating an AI job type.</span></div>
+    <div class="ann-item"><span class="ann-num">3</span><span class="ann-text"><strong>Badge row</strong> — Job category (blue), seniority (yellow), work arrangement (green/cyan) displayed as color-coded pills.</span></div>
+    <div class="ann-item"><span class="ann-num">4</span><span class="ann-text"><strong>All Skills section</strong> — Up to 8 skill badges showing what the job requires (color by skill type).</span></div>
+    <div class="ann-item"><span class="ann-num">5</span><span class="ann-text"><strong>Matched Skills (green)</strong> — Shows exactly which of YOUR skills overlap with this job. Provides explainability for the match score.</span></div>
+    <div class="ann-item"><span class="ann-num">6</span><span class="ann-text"><strong>Salary display</strong> — Shows annualized USD mid-point if disclosed; "Salary not disclosed" otherwise.</span></div>
+    <div class="ann-item"><span class="ann-num">7</span><span class="ann-text"><strong>Source link</strong> — "View Posting" opens the original advertisement URL in a new browser tab.</span></div>
+  </div>
+</div>
+
+<!-- Lower-score cards -->
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Job Cards — Medium &amp; Low Match Examples (Cards 4–5)
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-card">
+      <div class="sim-card-row">
+        <div>
+          <div class="sim-card-title">#4 &nbsp; ML Platform Engineer</div>
+          <div class="sim-card-company">&#127970; Databricks &nbsp;·&nbsp; &#128205; San Francisco, United States</div>
+          <div style="margin-top:.4rem;">
+            <span class="badge b-blue">MLOps</span><span class="badge b-yellow">senior</span><span class="badge b-cyan">hybrid</span>
+          </div>
+          <div class="sim-card-meta">&#128176; $195,000 / yr (USD) &nbsp;|&nbsp; &#128197; Posted: 2026-11-05 &nbsp;|&nbsp; &#128279; <span class="sim-link">View Posting &#8599;</span></div>
+        </div>
+        <div class="score-ring score-mid">45%</div>
+      </div>
+      <div style="margin-top:.4rem;">
+        <span class="badge b-blue">Python</span><span class="badge b-blue">Kubernetes</span>
+        <span class="badge b-cyan">AWS</span><span class="badge b-blue">MLflow</span>
+        <span class="badge b-green">Large Language Models</span><span class="badge b-blue">Docker</span>
+      </div>
+      <div class="matched-label">&#10003; Your Matched Skills</div>
+      <div>
+        <span class="badge b-green">&#10003; Large Language Models</span>
+        <span class="badge b-green">&#10003; RAG</span>
+      </div>
+    </div>
+    <div class="sim-card">
+      <div class="sim-card-row">
+        <div>
+          <div class="sim-card-title">#5 &nbsp; Data Science Lead</div>
+          <div class="sim-card-company">&#127970; Meta &nbsp;·&nbsp; &#128205; Menlo Park, United States</div>
+          <div style="margin-top:.4rem;">
+            <span class="badge b-blue">Data Science</span><span class="badge b-yellow">lead</span><span class="badge b-blue">onsite</span>
+          </div>
+          <div class="sim-card-meta">&#128176; $280,000 / yr (USD) &nbsp;|&nbsp; &#128197; Posted: 2026-10-15 &nbsp;|&nbsp; &#128279; <span class="sim-link">View Posting &#8599;</span></div>
+        </div>
+        <div class="score-ring score-low">28%</div>
+      </div>
+      <div style="margin-top:.4rem;">
+        <span class="badge b-blue">Python</span><span class="badge b-blue">SQL</span>
+        <span class="badge b-cyan">AWS</span><span class="badge b-yellow">Leadership</span>
+        <span class="badge b-green">Fine-tuning</span><span class="badge b-blue">Spark SQL</span>
+      </div>
+      <div class="matched-label">&#10003; Your Matched Skills</div>
+      <div><span class="badge b-green">&#10003; Fine-tuning</span></div>
+    </div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>Yellow ring (45%)</strong> — Medium match. The job overlaps partially with the user's skills but requires additional MLOps skills.</span></div>
+    <div class="ann-item"><span class="ann-num">2</span><span class="ann-text"><strong>Indigo ring (28%)</strong> — Low match. Only 1 skill overlaps. The job is returned because it passed the filters, but ranked lower.</span></div>
+    <div class="ann-item"><span class="ann-num">3</span><span class="ann-text"><strong>Hybrid badge (cyan)</strong> — Work arrangement shown in different colors: green=remote, cyan=hybrid, blue=onsite.</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 6 — EMPTY / NO RESULTS STATES
+════════════════════════════════════════════════════ -->
+<div class="sec-header">
+  <span class="sec-num">06</span>
+  <div>
+    <div class="sec-title">Edge Cases — Empty &amp; Warning States</div>
+    <div class="sec-desc">What appears when no skills are entered or no jobs match the filters</div>
+  </div>
+</div>
+
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Warning: No skills entered
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-info">&#9888;&#65039; Please select at least one skill to get recommendations.</div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>Graceful warning</strong> — No crash. An indigo info box prompts the user to select skills before searching.</span></div>
+  </div>
+</div>
+
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Warning: Filters too restrictive
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-info">&#128270; No jobs found for the selected filters. Try broadening your criteria.</div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>Zero-result graceful state</strong> — When a combination of filters yields no matches, a friendly message suggests broadening criteria rather than showing an error.</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 7 — TAB 2: MARKET INSIGHTS
+════════════════════════════════════════════════════ -->
+<div class="sec-header">
+  <span class="sec-num">07</span>
+  <div>
+    <div class="sec-title">Tab 2 — Market Insights Dashboard</div>
+    <div class="sec-desc">KPI metrics and 6 charts covering the full AI job market dataset</div>
+  </div>
+</div>
+
+<!-- KPIs -->
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Tab 2 — KPI Summary Row
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-kpi-row">
+      <div class="sim-kpi"><div class="sim-kpi-val">36,250</div><div class="sim-kpi-lbl">Total Job Postings</div></div>
+      <div class="sim-kpi"><div class="sim-kpi-val">39</div><div class="sim-kpi-lbl">Countries Covered</div></div>
+      <div class="sim-kpi"><div class="sim-kpi-val">8,412</div><div class="sim-kpi-lbl">Unique Companies</div></div>
+      <div class="sim-kpi"><div class="sim-kpi-val">466+</div><div class="sim-kpi-lbl">Unique Skills</div></div>
+    </div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text">Four dataset-wide KPIs computed live from the loaded DataFrame — total postings, distinct countries, distinct companies, and distinct skills.</span></div>
+  </div>
+</div>
+
+<!-- Charts row 1 -->
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Tab 2 — Charts: Top Countries &amp; Job Categories
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-row">
+      <div class="sim-col-half">
+        <div class="sim-chart-wrap">
+          <div class="sim-chart-title">&#127758; Top Countries</div>
+          <div class="bar-row"><div class="bar-lbl">United States</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#6366f1;"></div></div><div class="bar-val">14,246</div></div>
+          <div class="bar-row"><div class="bar-lbl">India</div><div class="bar-track"><div class="bar-fill" style="width:24%;background:#6366f1;"></div></div><div class="bar-val">3,458</div></div>
+          <div class="bar-row"><div class="bar-lbl">United Kingdom</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:#6366f1;"></div></div><div class="bar-val">1,684</div></div>
+          <div class="bar-row"><div class="bar-lbl">Germany</div><div class="bar-track"><div class="bar-fill" style="width:10%;background:#6366f1;"></div></div><div class="bar-val">1,446</div></div>
+          <div class="bar-row"><div class="bar-lbl">Canada</div><div class="bar-track"><div class="bar-fill" style="width:9%;background:#6366f1;"></div></div><div class="bar-val">1,293</div></div>
+          <div class="bar-row"><div class="bar-lbl">France</div><div class="bar-track"><div class="bar-fill" style="width:7%;background:#6366f1;"></div></div><div class="bar-val">1,004</div></div>
+          <div class="bar-row"><div class="bar-lbl">Singapore</div><div class="bar-track"><div class="bar-fill" style="width:6%;background:#6366f1;"></div></div><div class="bar-val">928</div></div>
+        </div>
+      </div>
+      <div class="sim-col-half">
+        <div class="sim-chart-wrap">
+          <div class="sim-chart-title">&#128188; Jobs by Category</div>
+          <div class="bar-row"><div class="bar-lbl">Data Engineering</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#06b6d4;"></div></div><div class="bar-val">7,173</div></div>
+          <div class="bar-row"><div class="bar-lbl">Artificial Intelligence</div><div class="bar-track"><div class="bar-fill" style="width:78%;background:#06b6d4;"></div></div><div class="bar-val">5,613</div></div>
+          <div class="bar-row"><div class="bar-lbl">Data Science</div><div class="bar-track"><div class="bar-fill" style="width:75%;background:#06b6d4;"></div></div><div class="bar-val">5,367</div></div>
+          <div class="bar-row"><div class="bar-lbl">Machine Learning</div><div class="bar-track"><div class="bar-fill" style="width:57%;background:#06b6d4;"></div></div><div class="bar-val">4,088</div></div>
+          <div class="bar-row"><div class="bar-lbl">AI Research</div><div class="bar-track"><div class="bar-fill" style="width:49%;background:#06b6d4;"></div></div><div class="bar-val">3,484</div></div>
+          <div class="bar-row"><div class="bar-lbl">Agentic AI</div><div class="bar-track"><div class="bar-fill" style="width:31%;background:#06b6d4;"></div></div><div class="bar-val">2,225</div></div>
+          <div class="bar-row"><div class="bar-lbl">AI Product</div><div class="bar-track"><div class="bar-fill" style="width:30%;background:#06b6d4;"></div></div><div class="bar-val">2,118</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>Top Countries (indigo)</strong> — USA leads with 14,246 postings (39.3%). Reflects source platform geographic bias, not a global census.</span></div>
+    <div class="ann-item"><span class="ann-num">2</span><span class="ann-text"><strong>Jobs by Category (cyan)</strong> — Data Engineering (AI/ML) is the largest category at 7,173 postings, followed by Artificial Intelligence and Data Science.</span></div>
+  </div>
+</div>
+
+<!-- Charts row 2 -->
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Tab 2 — Charts: Work Arrangement &amp; Seniority Distribution
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-row">
+      <div class="sim-col-half">
+        <div class="sim-chart-wrap">
+          <div class="sim-chart-title">&#127968; Work Arrangement</div>
+          <div class="bar-row"><div class="bar-lbl bar-lbl-sm">Remote</div><div class="bar-track"><div class="bar-fill" style="width:85%;background:#8b5cf6;"></div></div><div class="bar-val">18,340</div></div>
+          <div class="bar-row"><div class="bar-lbl bar-lbl-sm">Unknown</div><div class="bar-track"><div class="bar-fill" style="width:35%;background:#8b5cf6;"></div></div><div class="bar-val">12,166</div></div>
+          <div class="bar-row"><div class="bar-lbl bar-lbl-sm">Onsite</div><div class="bar-track"><div class="bar-fill" style="width:30%;background:#8b5cf6;"></div></div><div class="bar-val">3,800</div></div>
+          <div class="bar-row"><div class="bar-lbl bar-lbl-sm">Hybrid</div><div class="bar-track"><div class="bar-fill" style="width:18%;background:#8b5cf6;"></div></div><div class="bar-val">1,944</div></div>
+        </div>
+      </div>
+      <div class="sim-col-half">
+        <div class="sim-chart-wrap">
+          <div class="sim-chart-title">&#127891; Seniority Distribution</div>
+          <div class="bar-row"><div class="bar-lbl bar-lbl-sm">Not Specified</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#f59e0b;"></div></div><div class="bar-val">16,759</div></div>
+          <div class="bar-row"><div class="bar-lbl bar-lbl-sm">senior</div><div class="bar-track"><div class="bar-fill" style="width:65%;background:#f59e0b;"></div></div><div class="bar-val">10,869</div></div>
+          <div class="bar-row"><div class="bar-lbl bar-lbl-sm">mid</div><div class="bar-track"><div class="bar-fill" style="width:28%;background:#f59e0b;"></div></div><div class="bar-val">4,718</div></div>
+          <div class="bar-row"><div class="bar-lbl bar-lbl-sm">lead</div><div class="bar-track"><div class="bar-fill" style="width:14%;background:#f59e0b;"></div></div><div class="bar-val">2,342</div></div>
+          <div class="bar-row"><div class="bar-lbl bar-lbl-sm">entry</div><div class="bar-track"><div class="bar-fill" style="width:8%;background:#f59e0b;"></div></div><div class="bar-val">1,255</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>Work Arrangement (purple)</strong> — Remote jobs dominate (50.6%). 33.6% are unknown arrangement (not stated in the posting).</span></div>
+    <div class="ann-item"><span class="ann-num">2</span><span class="ann-text"><strong>Seniority (yellow)</strong> — 46.2% of postings have no seniority in the title. Of stated levels, "senior" is most common at 30%.</span></div>
+  </div>
+</div>
+
+<!-- Top Skills chart -->
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Tab 2 — Top 20 Most In-Demand Skills
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-chart-wrap">
+      <div class="sim-chart-title">&#127942; Top 20 Most In-Demand Skills (all 36,250 postings)</div>
+      <div class="bar-row"><div class="bar-lbl">Python</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#10b981;"></div></div><div class="bar-val">23,783</div></div>
+      <div class="bar-row"><div class="bar-lbl">Collaboration</div><div class="bar-track"><div class="bar-fill" style="width:71%;background:#10b981;"></div></div><div class="bar-val">16,844</div></div>
+      <div class="bar-row"><div class="bar-lbl">Leadership</div><div class="bar-track"><div class="bar-fill" style="width:60%;background:#10b981;"></div></div><div class="bar-val">14,203</div></div>
+      <div class="bar-row"><div class="bar-lbl">Large Language Models</div><div class="bar-track"><div class="bar-fill" style="width:55%;background:#10b981;"></div></div><div class="bar-val">13,138</div></div>
+      <div class="bar-row"><div class="bar-lbl">SQL</div><div class="bar-track"><div class="bar-fill" style="width:49%;background:#10b981;"></div></div><div class="bar-val">11,768</div></div>
+      <div class="bar-row"><div class="bar-lbl">Autonomy</div><div class="bar-track"><div class="bar-fill" style="width:45%;background:#10b981;"></div></div><div class="bar-val">10,651</div></div>
+      <div class="bar-row"><div class="bar-lbl">AWS</div><div class="bar-track"><div class="bar-fill" style="width:44%;background:#10b981;"></div></div><div class="bar-val">10,571</div></div>
+      <div class="bar-row"><div class="bar-lbl">AI Agents</div><div class="bar-track"><div class="bar-fill" style="width:43%;background:#10b981;"></div></div><div class="bar-val">10,312</div></div>
+      <div class="bar-row"><div class="bar-lbl">Azure</div><div class="bar-track"><div class="bar-fill" style="width:37%;background:#10b981;"></div></div><div class="bar-val">8,706</div></div>
+      <div class="bar-row"><div class="bar-lbl">Communication</div><div class="bar-track"><div class="bar-fill" style="width:36%;background:#10b981;"></div></div><div class="bar-val">8,579</div></div>
+    </div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>Python dominates</strong> at 23,783 postings (65.6%). It appears in almost 2 out of every 3 AI job postings.</span></div>
+    <div class="ann-item"><span class="ann-num">2</span><span class="ann-text"><strong>Large Language Models ranks 4th</strong> (36.2%) — confirming the 2026 AI job market's strong demand for LLM expertise.</span></div>
+    <div class="ann-item"><span class="ann-num">3</span><span class="ann-text"><strong>Soft skills included</strong> — Collaboration, Leadership, Autonomy appear alongside technical skills, reflecting how employers phrase requirements.</span></div>
+  </div>
+</div>
+
+<!-- Salary chart -->
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Tab 2 — Salary Distribution (Disclosed Only)
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-chart-wrap">
+      <div class="sim-chart-title">&#128176; Salary Distribution (USD/yr) — 2,737 disclosed postings only</div>
+      <div class="bar-row"><div class="bar-lbl bar-lbl-sm">100-150k</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#f59e0b;"></div></div><div class="bar-val">812</div></div>
+      <div class="bar-row"><div class="bar-lbl bar-lbl-sm">150-200k</div><div class="bar-track"><div class="bar-fill" style="width:85%;background:#f59e0b;"></div></div><div class="bar-val">695</div></div>
+      <div class="bar-row"><div class="bar-lbl bar-lbl-sm">50-100k</div><div class="bar-track"><div class="bar-fill" style="width:62%;background:#f59e0b;"></div></div><div class="bar-val">501</div></div>
+      <div class="bar-row"><div class="bar-lbl bar-lbl-sm">200-300k</div><div class="bar-track"><div class="bar-fill" style="width:50%;background:#f59e0b;"></div></div><div class="bar-val">410</div></div>
+      <div class="bar-row"><div class="bar-lbl bar-lbl-sm">300-500k</div><div class="bar-track"><div class="bar-fill" style="width:22%;background:#f59e0b;"></div></div><div class="bar-val">180</div></div>
+      <div class="bar-row"><div class="bar-lbl bar-lbl-sm">&lt;50k</div><div class="bar-track"><div class="bar-fill" style="width:15%;background:#f59e0b;"></div></div><div class="bar-val">120</div></div>
+      <div class="bar-row"><div class="bar-lbl bar-lbl-sm">500k+</div><div class="bar-track"><div class="bar-fill" style="width:3%;background:#f59e0b;"></div></div><div class="bar-val">19</div></div>
+    </div>
+    <div class="sim-warn" style="margin-top:.6rem;">&#9888;&#65039; Only <strong>7.55%</strong> of postings disclose salary. These figures represent pay-transparent employers, not the full market. Geographic and size bias applies.</div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>Salary concentration</strong> — The 100–150k and 150–200k USD/yr bands are the most common for disclosed AI job salaries.</span></div>
+    <div class="ann-item"><span class="ann-num">2</span><span class="ann-text"><strong>Bias warning callout</strong> — A yellow warning box reminds analysts that only 7.55% of jobs disclose salary, introducing significant selection bias.</span></div>
+    <div class="ann-item"><span class="ann-num">3</span><span class="ann-text"><strong>High-end outliers</strong> — 19 postings exceed $500k/yr (mostly research scientist roles at top AI labs).</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 8 — TAB 3: BROWSE ALL JOBS
+════════════════════════════════════════════════════ -->
+<div class="sec-header">
+  <span class="sec-num">08</span>
+  <div>
+    <div class="sec-title">Tab 3 — Browse All Jobs</div>
+    <div class="sec-desc">Full-text search, filters, and sortable job table across all 36,250 postings</div>
+  </div>
+</div>
+
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Tab 3 — Browse (search: "Machine Learning Engineer", category: Machine Learning)
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-search">
+      <div class="sim-input">&#128269; Machine Learning Engineer</div>
+      <div class="sim-select-sm">Machine Learning</div>
+      <div class="sim-select-sm">United States</div>
+    </div>
+    <div style="font-size:.8rem;color:#94a3b8;font-weight:600;margin-bottom:.6rem;">342 jobs found</div>
+    <table class="sim-table">
+      <thead>
+        <tr>
+          <th>Title</th><th>Company</th><th>Category</th><th>Seniority</th><th>Work</th><th>Country</th><th>Posted</th><th>Salary (USD/yr)</th><th>URL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:#e2e8f0;font-weight:600;">Senior ML Engineer</td>
+          <td>Stripe</td><td>Machine Learning</td><td>senior</td><td>remote</td><td>United States</td><td>2026-11-20</td><td>$215,000</td><td><span class="sim-link">&#128279;</span></td>
+        </tr>
+        <tr>
+          <td style="color:#e2e8f0;font-weight:600;">ML Engineer, Payments</td>
+          <td>PayPal</td><td>Machine Learning</td><td>mid</td><td>hybrid</td><td>United States</td><td>2026-11-18</td><td>—</td><td><span class="sim-link">&#128279;</span></td>
+        </tr>
+        <tr>
+          <td style="color:#e2e8f0;font-weight:600;">Principal ML Engineer</td>
+          <td>Netflix</td><td>Machine Learning</td><td>lead</td><td>remote</td><td>United States</td><td>2026-11-10</td><td>$340,000</td><td><span class="sim-link">&#128279;</span></td>
+        </tr>
+        <tr>
+          <td style="color:#e2e8f0;font-weight:600;">ML Infrastructure Engineer</td>
+          <td>Uber</td><td>Machine Learning</td><td>senior</td><td>onsite</td><td>United States</td><td>2026-10-28</td><td>$198,000</td><td><span class="sim-link">&#128279;</span></td>
+        </tr>
+        <tr>
+          <td style="color:#e2e8f0;font-weight:600;">ML Engineer — NLP</td>
+          <td>Duolingo</td><td>Machine Learning</td><td>mid</td><td>remote</td><td>United States</td><td>2026-10-14</td><td>—</td><td><span class="sim-link">&#128279;</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="font-size:.72rem;color:#334155;text-align:center;padding:.6rem 0;">Showing 5 of 342 results &nbsp;·&nbsp; Scroll to view more &nbsp;·&nbsp; Click column header to sort</div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>Free-text search</strong> — Searches both <code>job_title</code> and <code>company_name</code> columns (case-insensitive substring). "Machine Learning Engineer" returned 342 results.</span></div>
+    <div class="ann-item"><span class="ann-num">2</span><span class="ann-text"><strong>Category + Country dropdowns</strong> — Independently filter results. All three filters combine as logical AND.</span></div>
+    <div class="ann-item"><span class="ann-num">3</span><span class="ann-text"><strong>Sortable dataframe</strong> — Streamlit's native dataframe widget allows clicking column headers to sort ascending/descending.</span></div>
+    <div class="ann-item"><span class="ann-num">4</span><span class="ann-text"><strong>Salary "—"</strong> — Salary column shows "—" for the 92.45% of jobs that do not disclose pay.</span></div>
+    <div class="ann-item"><span class="ann-num">5</span><span class="ann-text"><strong>Up to 500 rows</strong> — The browse table is capped at 500 results for performance.</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 9 — DIFFERENT SEARCH EXAMPLES
+════════════════════════════════════════════════════ -->
+<div class="sec-header">
+  <span class="sec-num">09</span>
+  <div>
+    <div class="sec-title">More Recommendation Examples — Different Skill Profiles</div>
+    <div class="sec-desc">Output examples for ML/DL Stack and MLOps quick picks</div>
+  </div>
+</div>
+
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Example: ML/DL Stack Profile (Python, PyTorch, TensorFlow, scikit-learn)
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-metrics">
+      <div class="sim-metric"><div class="sim-metric-label">Jobs Found</div><div class="sim-metric-val">15</div></div>
+      <div class="sim-metric"><div class="sim-metric-label">Top Match</div><div class="sim-metric-val">91%</div></div>
+      <div class="sim-metric"><div class="sim-metric-label">Avg Match</div><div class="sim-metric-val">58%</div></div>
+      <div class="sim-metric"><div class="sim-metric-label">With Salary</div><div class="sim-metric-val">6</div></div>
+    </div>
+    <div class="sim-card">
+      <div class="sim-card-row">
+        <div>
+          <div class="sim-card-title">#1 &nbsp; Senior Deep Learning Engineer</div>
+          <div class="sim-card-company">&#127970; NVIDIA &nbsp;·&nbsp; &#128205; Santa Clara, United States</div>
+          <div style="margin-top:.4rem;"><span class="badge b-blue">Machine Learning</span><span class="badge b-yellow">senior</span><span class="badge b-blue">onsite</span></div>
+          <div class="sim-card-meta">&#128176; $275,000 / yr (USD) &nbsp;|&nbsp; &#128197; 2026-11-22 &nbsp;|&nbsp; &#128279; <span class="sim-link">View Posting &#8599;</span></div>
+        </div>
+        <div class="score-ring score-high">91%</div>
+      </div>
+      <div style="margin-top:.4rem;">
+        <span class="badge b-blue">Python</span><span class="badge b-blue">PyTorch</span>
+        <span class="badge b-blue">CUDA</span><span class="badge b-blue">C++</span>
+        <span class="badge b-blue">TensorFlow</span><span class="badge b-cyan">AWS</span>
+        <span class="badge b-blue">Distributed Training</span><span class="badge b-yellow">Collaboration</span>
+      </div>
+      <div class="matched-label">&#10003; Your Matched Skills</div>
+      <div>
+        <span class="badge b-green">&#10003; Python</span>
+        <span class="badge b-green">&#10003; PyTorch</span>
+        <span class="badge b-green">&#10003; TensorFlow</span>
+        <span class="badge b-green">&#10003; scikit-learn</span>
+        <span class="badge b-green">&#10003; Distributed Training</span>
+      </div>
+    </div>
+    <div class="sim-card">
+      <div class="sim-card-row">
+        <div>
+          <div class="sim-card-title">#2 &nbsp; ML Research Engineer</div>
+          <div class="sim-card-company">&#127970; Meta AI &nbsp;·&nbsp; &#128205; Menlo Park, United States</div>
+          <div style="margin-top:.4rem;"><span class="badge b-blue">AI Research</span><span class="badge b-yellow">senior</span><span class="badge b-green">remote</span></div>
+          <div class="sim-card-meta">&#128176; $290,000 / yr (USD) &nbsp;|&nbsp; &#128197; 2026-11-15 &nbsp;|&nbsp; &#128279; <span class="sim-link">View Posting &#8599;</span></div>
+        </div>
+        <div class="score-ring score-high">84%</div>
+      </div>
+      <div style="margin-top:.4rem;">
+        <span class="badge b-blue">Python</span><span class="badge b-blue">PyTorch</span>
+        <span class="badge b-blue">scikit-learn</span><span class="badge b-green">Reinforcement Learning</span>
+        <span class="badge b-green">Model Evaluation</span><span class="badge b-yellow">Research Publication</span>
+      </div>
+      <div class="matched-label">&#10003; Your Matched Skills</div>
+      <div>
+        <span class="badge b-green">&#10003; Python</span>
+        <span class="badge b-green">&#10003; PyTorch</span>
+        <span class="badge b-green">&#10003; scikit-learn</span>
+      </div>
+    </div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>91% top match</strong> — With Python + PyTorch + TensorFlow + scikit-learn, the system finds near-perfect matches for core Deep Learning roles at NVIDIA and Meta AI.</span></div>
+    <div class="ann-item"><span class="ann-num">2</span><span class="ann-text"><strong>5 skills matched</strong> on Card #1 — All four selected skills plus "Distributed Training" (which the user has from the ML/DL preset) are recognized in the job's skill list.</span></div>
+  </div>
+</div>
+
+<div class="screen-wrap">
+  <div class="screen-label">
+    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+    &nbsp; Example: MLOps/Cloud Profile (Docker, Kubernetes, AWS, Azure, MLflow, CI/CD Pipelines)
+  </div>
+  <div class="screen-body" style="background:#0a0e1a;padding:1rem;">
+    <div class="sim-metrics">
+      <div class="sim-metric"><div class="sim-metric-label">Jobs Found</div><div class="sim-metric-val">15</div></div>
+      <div class="sim-metric"><div class="sim-metric-label">Top Match</div><div class="sim-metric-val">83%</div></div>
+      <div class="sim-metric"><div class="sim-metric-label">Avg Match</div><div class="sim-metric-val">54%</div></div>
+      <div class="sim-metric"><div class="sim-metric-label">With Salary</div><div class="sim-metric-val">3</div></div>
+    </div>
+    <div class="sim-card">
+      <div class="sim-card-row">
+        <div>
+          <div class="sim-card-title">#1 &nbsp; MLOps Platform Engineer</div>
+          <div class="sim-card-company">&#127970; Databricks &nbsp;·&nbsp; &#128205; Remote, United States</div>
+          <div style="margin-top:.4rem;"><span class="badge b-blue">MLOps</span><span class="badge b-yellow">senior</span><span class="badge b-green">remote</span></div>
+          <div class="sim-card-meta">&#128176; $210,000 / yr (USD) &nbsp;|&nbsp; &#128197; 2026-11-25 &nbsp;|&nbsp; &#128279; <span class="sim-link">View Posting &#8599;</span></div>
+        </div>
+        <div class="score-ring score-high">83%</div>
+      </div>
+      <div style="margin-top:.4rem;">
+        <span class="badge b-blue">Docker</span><span class="badge b-blue">Kubernetes</span>
+        <span class="badge b-cyan">AWS</span><span class="badge b-cyan">Azure</span>
+        <span class="badge b-blue">MLflow</span><span class="badge b-blue">CI/CD Pipelines</span>
+        <span class="badge b-blue">Python</span><span class="badge b-yellow">Collaboration</span>
+      </div>
+      <div class="matched-label">&#10003; Your Matched Skills</div>
+      <div>
+        <span class="badge b-green">&#10003; Docker</span>
+        <span class="badge b-green">&#10003; Kubernetes</span>
+        <span class="badge b-green">&#10003; AWS</span>
+        <span class="badge b-green">&#10003; Azure</span>
+        <span class="badge b-green">&#10003; MLflow</span>
+        <span class="badge b-green">&#10003; CI/CD Pipelines</span>
+      </div>
+    </div>
+  </div>
+  <div class="annotations">
+    <div class="ann-title">Annotations</div>
+    <div class="ann-item"><span class="ann-num">1</span><span class="ann-text"><strong>6/6 skills matched</strong> — Every skill in the MLOps/Cloud preset maps directly to this Databricks MLOps role, yielding an 83% match score.</span></div>
+    <div class="ann-item"><span class="ann-num">2</span><span class="ann-text"><strong>Score not 100%</strong> — Even with all user skills matching, the job has additional requirements (Python, Collaboration) that weren't in the user's profile, so the cosine similarity is 83%, not 100%.</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 10 — FEATURE COVERAGE SUMMARY
+════════════════════════════════════════════════════ -->
+<div class="sec-header">
+  <span class="sec-num">10</span>
+  <div>
+    <div class="sec-title">Feature Coverage Summary</div>
+    <div class="sec-desc">Complete checklist of all implemented features and their status</div>
+  </div>
+</div>
+
+<table class="feat-table">
+  <thead><tr><th>Feature</th><th>Tab / Location</th><th>Implemented</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Hero banner with dataset stats</td><td>All tabs</td><td class="tick">&#10003;</td><td>Always visible above tabs</td></tr>
+    <tr><td>Three-tab navigation</td><td>App shell</td><td class="tick">&#10003;</td><td>Get Recommendations, Market Insights, Browse All Jobs</td></tr>
+    <tr><td>Quick-pick skill presets (4 groups)</td><td>Tab 1 — left</td><td class="tick">&#10003;</td><td>ML/DL, Data, LLM/GenAI, MLOps</td></tr>
+    <tr><td>466-skill searchable multiselect</td><td>Tab 1 — left</td><td class="tick">&#10003;</td><td>Canonical taxonomy, type-to-search</td></tr>
+    <tr><td>Session state persistence</td><td>Tab 1</td><td class="tick">&#10003;</td><td>Skills persist across re-renders</td></tr>
+    <tr><td>Stale skill sanitization</td><td>Tab 1</td><td class="tick">&#10003;</td><td>Prevents StreamlitDefaultNotInOptionsError</td></tr>
+    <tr><td>Seniority filter</td><td>Tab 1 — left</td><td class="tick">&#10003;</td><td>intern / entry / mid / senior / lead / exec / All</td></tr>
+    <tr><td>Work arrangement filter</td><td>Tab 1 — left</td><td class="tick">&#10003;</td><td>remote / hybrid / onsite / unknown / All</td></tr>
+    <tr><td>Country filter (39 countries)</td><td>Tab 1 — left</td><td class="tick">&#10003;</td><td>ISO country names</td></tr>
+    <tr><td>Job category filter (17 types)</td><td>Tab 1 — left</td><td class="tick">&#10003;</td><td>Data Science, MLOps, Generative AI, etc.</td></tr>
+    <tr><td>Result count slider (5–50)</td><td>Tab 1 — left</td><td class="tick">&#10003;</td><td>Default 15</td></tr>
+    <tr><td>TF-IDF cosine similarity matching</td><td>ML engine</td><td class="tick">&#10003;</td><td>36,250 × 5,000 sparse matrix</td></tr>
+    <tr><td>Result summary metrics (4 KPIs)</td><td>Tab 1 — right</td><td class="tick">&#10003;</td><td>Jobs Found, Top Match, Avg Match, With Salary</td></tr>
+    <tr><td>Ranked job cards with match ring</td><td>Tab 1 — right</td><td class="tick">&#10003;</td><td>Color-coded: green/yellow/indigo by score tier</td></tr>
+    <tr><td>Per-card matched skill highlight</td><td>Tab 1 — right</td><td class="tick">&#10003;</td><td>Explainability — shows which skills matched</td></tr>
+    <tr><td>Skill color-coding (4 types)</td><td>Tab 1 — right</td><td class="tick">&#10003;</td><td>Blue=tech, yellow=soft, cyan=cloud, green=AI</td></tr>
+    <tr><td>Salary display (USD/yr)</td><td>Tab 1 — right</td><td class="tick">&#10003;</td><td>"Not disclosed" for 92.45% of jobs</td></tr>
+    <tr><td>Source URL link</td><td>Tab 1 — right</td><td class="tick">&#10003;</td><td>Opens original job posting in new tab</td></tr>
+    <tr><td>Empty state (no skills selected)</td><td>Tab 1 — right</td><td class="tick">&#10003;</td><td>Graceful warning, no crash</td></tr>
+    <tr><td>Zero-result graceful state</td><td>Tab 1 — right</td><td class="tick">&#10003;</td><td>Suggests broadening criteria</td></tr>
+    <tr><td>Market KPI row (4 metrics)</td><td>Tab 2</td><td class="tick">&#10003;</td><td>Postings, Countries, Companies, Skills</td></tr>
+    <tr><td>Top countries bar chart</td><td>Tab 2</td><td class="tick">&#10003;</td><td>Top 10 countries</td></tr>
+    <tr><td>Job category bar chart</td><td>Tab 2</td><td class="tick">&#10003;</td><td>Top 10 categories</td></tr>
+    <tr><td>Work arrangement bar chart</td><td>Tab 2</td><td class="tick">&#10003;</td><td>remote / hybrid / onsite / unknown</td></tr>
+    <tr><td>Seniority distribution bar chart</td><td>Tab 2</td><td class="tick">&#10003;</td><td>All seniority levels</td></tr>
+    <tr><td>Top 20 skills bar chart</td><td>Tab 2</td><td class="tick">&#10003;</td><td>Across all 36,250 postings</td></tr>
+    <tr><td>Salary distribution bar chart</td><td>Tab 2</td><td class="tick">&#10003;</td><td>7 salary buckets + bias warning</td></tr>
+    <tr><td>Full-text job search</td><td>Tab 3</td><td class="tick">&#10003;</td><td>Searches title + company name</td></tr>
+    <tr><td>Category + country browse filters</td><td>Tab 3</td><td class="tick">&#10003;</td><td>Dropdowns, combined AND logic</td></tr>
+    <tr><td>Sortable jobs dataframe (500 rows)</td><td>Tab 3</td><td class="tick">&#10003;</td><td>9 columns including source URL</td></tr>
+    <tr><td>Dark-tech CSS theme</td><td>All</td><td class="tick">&#10003;</td><td>Custom inline CSS, Inter font, card hover</td></tr>
+    <tr><td>Data caching</td><td>ML engine</td><td class="tick">&#10003;</td><td>@st.cache_data + @st.cache_resource</td></tr>
+  </tbody>
+</table>
+
+<div class="doc-footer">
+  AI Job Recommender System &mdash; Output Screenshots Document v1.0 &mdash; December 2026 &mdash; SEM 6 Internship Project
+  <br/>Made with IBM Bob
+</div>
+
+</div>
+</body>
+</html>
