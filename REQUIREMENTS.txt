@@ -1,0 +1,617 @@
+================================================================================
+        AI JOB RECOMMENDER SYSTEM — SOFTWARE REQUIREMENTS DOCUMENT
+================================================================================
+  Version     : 1.0
+  Date        : December 2026
+  Project     : SEM 6 Internship Project
+  Framework   : Python · Streamlit · scikit-learn · TF-IDF NLP
+  Dataset     : Global AI Job Market Intelligence v0.2.0 (CC0 1.0)
+================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────
+TABLE OF CONTENTS
+────────────────────────────────────────────────────────────────────────────────
+  1.  Project Overview
+  2.  Objectives & Goals
+  3.  Scope
+  4.  Dataset Description
+  5.  System Architecture
+  6.  ML / NLP Pipeline
+  7.  Functional Requirements
+  8.  Non-Functional Requirements
+  9.  UI / UX Specification
+  10. Technology Stack
+  11. Data Flow
+  12. Constraints & Limitations
+  13. Assumptions
+  14. Future Enhancements
+  15. Python Package Requirements
+
+
+================================================================================
+1. PROJECT OVERVIEW
+================================================================================
+
+The AI Job Recommender System is a web-based application that uses Natural
+Language Processing (NLP) and Machine Learning (ML) to match a user's skill
+profile against a curated database of 36,250 real AI/ML/Data Science job
+postings sourced from 20 Applicant Tracking Systems (ATS) across 39 countries.
+
+The system addresses a core challenge in modern job searching: given the
+explosion of AI-related roles and the nuanced skill requirements each demands,
+it is increasingly difficult for candidates to identify the most relevant
+opportunities manually. This application automates that matching process using
+TF-IDF vectorization and cosine similarity scoring.
+
+Primary Use Case:
+  A job seeker selects their skills, sets filters for seniority, work
+  arrangement, country, and job category, and receives a ranked list of job
+  postings with percentage match scores, matched skill highlights, and direct
+  links to original advertisements.
+
+
+================================================================================
+2. OBJECTIVES & GOALS
+================================================================================
+
+  ID   Objective                                  Measurable Goal
+  ---  -----------------------------------------  ---------------------------------------
+  O1   Skill-based job matching using NLP          Cosine similarity score for every result
+  O2   Surface relevant jobs from a large corpus   Search 36,250 postings in under 3 sec
+  O3   Transparent skill match explanation         Per-result matched vs. all skills shown
+  O4   Market intelligence for job seekers         Charts for skills, countries, salary
+  O5   Browsable job directory                     Full-text search + filter, 36,250 jobs
+  O6   Attractive, production-quality UI           Dark-tech themed responsive Streamlit app
+
+
+================================================================================
+3. SCOPE
+================================================================================
+
+IN SCOPE
+--------
+  - Skill-based NLP recommendation engine using TF-IDF + cosine similarity
+  - Multi-filter support: seniority, work arrangement, country, job category
+  - Job result cards with match %, skills, salary, and source URL
+  - Interactive market insights dashboard (charts and KPI metrics)
+  - Searchable, filterable job browser for all 36,250 postings
+  - Quick-pick skill group presets (ML/DL, Data, LLM/GenAI, MLOps)
+  - Session-state management for persistent skill selections
+  - Graceful empty and error states (no crashes on bad input)
+
+OUT OF SCOPE
+------------
+  - User authentication or account management
+  - Job application submission or resume uploads
+  - Real-time job scraping or live data feeds
+  - Salary prediction or imputation models
+  - Email alerts or push notification system
+  - Mobile native app (iOS / Android)
+  - Multi-language UI support
+
+
+================================================================================
+4. DATASET DESCRIPTION
+================================================================================
+
+Source  : Global AI Job Market Intelligence, version 0.2.0-staging
+Date    : December 2026
+License : CC0 1.0 (Public Domain)
+Origin  : 20 Applicant Tracking System (ATS) snapshots, 39 countries
+
+FILES USED
+----------
+  File                    Rows       Purpose in App
+  ----------------------  ---------  -----------------------------------------
+  ai_jobs.csv             36,250     Primary data — one row per unique posting
+  job_skills.csv          534,097    Reference (skills embedded in main table)
+  skills_taxonomy.csv     503        Canonical skill names for validation
+  data_dictionary.csv     —          Column documentation reference
+
+KEY COLUMNS USED BY THE APPLICATION
+------------------------------------
+  Column                   Type            Used For
+  -----------------------  --------------  ------------------------------------
+  job_title                VARCHAR         Display, search
+  company_name             VARCHAR         Display, search
+  job_category             VARCHAR         Filter, charts
+  seniority_level          VARCHAR         Filter, display
+  work_arrangement         VARCHAR         Filter, display
+  country_name             VARCHAR         Filter, charts
+  all_skills               List (;-sep)    TF-IDF vectorization, skill matching
+  required_skills          List            Skill tier display
+  annual_salary_mid_usd    DOUBLE          Display, salary charts
+  source_url               VARCHAR         Direct link to posting
+  date_posted              VARCHAR         Display
+  city                     VARCHAR         Display on job cards
+
+COVERAGE STATISTICS
+--------------------
+  Any skill identified          99.13%
+  Experience minimum stated     59.38%
+  Education minimum stated      48.29%
+  Salary disclosed               7.55%   <-- Very low, non-random sample
+  Country identified            90.89%
+  City identified               86.98%
+  Language detected             99.59%
+  Work arrangement known        66.58%
+
+  WARNING: Salary data is disclosed on only 7.55% of postings. These rows
+  are NOT a random sample — pay-transparency law varies by jurisdiction.
+  Treat salary analyses as describing advertisements that disclosed pay,
+  not the AI job market as a whole. Missing salary is never imputed.
+
+
+================================================================================
+5. SYSTEM ARCHITECTURE
+================================================================================
+
+The application follows a single-tier architecture. All processing, ML
+inference, and UI rendering occur within a single Streamlit Python process
+on the host machine. No external API calls, databases, or cloud services
+are required at runtime.
+
+  Layer               Component                          Technology
+  ------------------  ---------------------------------  -------------------------
+  Data Layer          Static CSV dataset at startup      Pandas, @st.cache_data
+  ML Layer            TF-IDF vectorizer + cosine sim     scikit-learn, NumPy,
+                                                         @st.cache_resource
+  Application Layer   Recommendation logic, filters,     Python 3.14
+                      session state
+  Presentation Layer  Web UI, charts, job cards          Streamlit, HTML/CSS
+  Client              Web browser                        Chrome / Firefox / Edge
+
+Data is loaded once on startup and held in memory. The TF-IDF matrix
+(36,250 × 5,000 sparse) is also built once and cached for the app lifetime.
+
+
+================================================================================
+6. ML / NLP PIPELINE
+================================================================================
+
+PIPELINE OVERVIEW
+-----------------
+  [Load CSV] -> [Preprocess Skills] -> [TF-IDF Fit] -> [Job Matrix 36K x 5K]
+  -> [User Vector] -> [Cosine Similarity] -> [Apply Filters] -> [Ranked Results]
+
+STEP 1 — DATA PREPROCESSING
+  - Skill list columns (stored as "; "-delimited strings) are parsed into
+    Python lists.
+  - Null values in filter columns are filled with sentinel strings
+    ("Not Specified", "unknown").
+  - Each job's all_skills list is joined into a single whitespace-separated
+    string. Spaces inside skill names are replaced with underscores so that
+    multi-word skills are treated as single tokens by TF-IDF.
+    Example: "Large Language Models" becomes "Large_Language_Models"
+
+STEP 2 — TF-IDF VECTORIZATION
+  - Algorithm      : Term Frequency–Inverse Document Frequency (TF-IDF)
+  - ngram_range    : (1, 2) — captures unigrams and bigrams
+  - min_df         : 2 — ignores skills in fewer than 2 postings
+  - max_features   : 5,000 — vocabulary size cap
+  - Output         : Sparse matrix of shape (36,250 × 5,000)
+  - Caching        : Built once, cached via @st.cache_resource
+
+STEP 3 — USER QUERY VECTORIZATION
+  - User-selected skills are preprocessed identically (spaces -> underscores)
+    and joined into a single string.
+  - The same fitted TF-IDF vectorizer transforms this string into a
+    (1 × 5,000) query vector.
+
+STEP 4 — COSINE SIMILARITY SCORING
+  - Formula        : similarity = (A · B) / (||A|| × ||B||)
+  - Computed between the user vector and all 36,250 job vectors simultaneously
+    using sklearn.metrics.pairwise.cosine_similarity
+  - Score range    : [0.0, 1.0]
+                     1.0 = perfect skill overlap
+                     0.0 = no skill overlap
+
+STEP 5 — HARD FILTERING
+  - A Boolean mask is built from the user's active filters:
+    seniority, work arrangement, country, job category.
+  - Scores are ranked only within the filtered subset.
+  - Selecting "All" on any filter disables that filter.
+
+STEP 6 — MATCHED SKILL EXTRACTION
+  - For each top-N result, the intersection of the user's selected skills
+    and the job's all_skills list is computed (case-insensitive).
+  - Matched skills are displayed in green on each job card for explainability.
+
+
+================================================================================
+7. FUNCTIONAL REQUIREMENTS
+================================================================================
+
+FR-1: RECOMMENDATION ENGINE  [MUST HAVE]
+-----------------------------------------
+  FR-1.1  Skill Input
+          The system shall allow users to select one or more skills from a
+          searchable multiselect dropdown populated from the dataset's
+          canonical skill vocabulary (466+ skills).
+
+  FR-1.2  Quick-Pick Presets
+          The system shall provide four quick-add skill group buttons:
+          ML/DL Stack, Data Stack, LLM/GenAI, MLOps/Cloud.
+
+  FR-1.3  TF-IDF Matching
+          The system shall vectorize user skills using a pre-fitted TF-IDF
+          model and compute cosine similarity against all job vectors.
+
+  FR-1.4  Match Score
+          Each result shall display a percentage match score (0–100%)
+          derived from cosine similarity.
+
+  FR-1.5  Skill Highlighting
+          Each result card shall highlight which of the user's skills
+          matched the job's skill list (explainability).
+
+  FR-1.6  Result Count Control
+          The user shall be able to control the number of results returned
+          (5 to 50) via a slider. Default is 15.
+
+  FR-1.7  Clear Skills
+          A "Clear Skills" button shall reset all selected skills and
+          re-render the page.
+
+FR-2: FILTERS  [MUST HAVE]
+---------------------------
+  FR-2.1  Seniority Filter
+          Filter by: intern / entry / mid / senior / lead / executive /
+          Not Specified / All.
+
+  FR-2.2  Work Arrangement Filter
+          Filter by: remote / hybrid / onsite / unknown / All.
+
+  FR-2.3  Country Filter
+          Filter by any of the 39 countries in the dataset, or All.
+
+  FR-2.4  Job Category Filter
+          Filter by any of the 17 AI job categories (Data Science, MLOps,
+          Generative AI, etc.), or All.
+
+  FR-2.5  Combined Filters
+          All active filters shall be applied simultaneously as a logical
+          AND before ranking results.
+
+FR-3: JOB CARD DISPLAY  [MUST HAVE]
+-------------------------------------
+  FR-3.1  Job Information
+          Each card shall show: rank, title, company, city + country,
+          job category badge, seniority badge, work arrangement badge.
+
+  FR-3.2  Salary Display
+          Display annualized USD salary midpoint if disclosed.
+          Otherwise show "Salary not disclosed".
+
+  FR-3.3  Source Link
+          Each card shall provide a clickable link to the original job
+          advertisement via the source_url field.
+
+  FR-3.4  Skill Chips
+          Up to 8 skills from the job shall be displayed as color-coded
+          badges (blue = tech, yellow = soft, cyan = cloud, green = other).
+
+FR-4: MARKET INSIGHTS DASHBOARD  [MUST HAVE]
+---------------------------------------------
+  FR-4.1  KPI Metrics
+          Display: total job postings, countries covered, unique companies,
+          unique skills.
+
+  FR-4.2  Top Countries Chart
+          Bar chart of top 10 countries by job count.
+
+  FR-4.3  Category Distribution Chart
+          Bar chart of top 10 job categories by count.
+
+  FR-4.4  Work Arrangement Chart
+          Bar chart showing remote vs. hybrid vs. onsite distribution.
+
+  FR-4.5  Seniority Distribution Chart
+          Bar chart showing distribution across seniority levels.
+
+  FR-4.6  Top 20 Skills Chart
+          Bar chart of the 20 most frequently mentioned skills across
+          all 36,250 postings.
+
+  FR-4.7  Salary Distribution Chart
+          Bar chart of salary buckets (<50k, 50-100k, 100-150k, etc.)
+          for disclosed postings, with a bias warning note.
+
+FR-5: JOB BROWSER  [MUST HAVE]
+--------------------------------
+  FR-5.1  Full-Text Search
+          Free-text search over job title and company name fields
+          (case-insensitive substring match).
+
+  FR-5.2  Category & Country Filters
+          Dropdown filters for job category and country on the browse tab.
+
+  FR-5.3  Results Table
+          Display up to 500 matching jobs in a sortable, scrollable
+          dataframe with columns: title, company, category, seniority,
+          work arrangement, country, date posted, salary (USD/yr), URL.
+
+
+================================================================================
+8. NON-FUNCTIONAL REQUIREMENTS
+================================================================================
+
+  ID      Category        Requirement                          Target
+  ------  --------------  -----------------------------------  -------------------------
+  NFR-1   Performance     Initial data load + TF-IDF build     < 15 sec (cached after)
+  NFR-2   Performance     Recommendation query response        < 3 seconds
+  NFR-3   Performance     Market insights chart rendering      < 1 second
+  NFR-4   Reliability     No crash on empty skill selection    Graceful warning shown
+  NFR-5   Reliability     No crash on zero filter results      Graceful empty state
+  NFR-6   Reliability     Session state sanitization           Stale skills auto-removed
+  NFR-7   Usability       Skill discovery via presets          Skills added in 1 click
+  NFR-8   Usability       Explainability per result            Matched skills visible
+  NFR-9   Portability     No external API dependency           Fully offline operation
+  NFR-10  Maintainability Caching strategy                     Cached at module level
+
+
+================================================================================
+9. UI / UX SPECIFICATION
+================================================================================
+
+VISUAL THEME
+------------
+  Color scheme    : Dark-tech
+  Background      : #0a0e1a
+  Surface         : #111827
+  Primary accent  : #6366f1 (Indigo)
+  Secondary       : #06b6d4 (Cyan)
+  Success         : #10b981 (Green)
+  Warning         : #f59e0b (Yellow)
+  Font (UI)       : Inter, Segoe UI, system-ui, sans-serif
+  Font (code/IDs) : JetBrains Mono, Courier New, monospace
+  Card style      : 14px border-radius, left gradient stripe, hover lift
+  Score ring      : Circular badge — green (>=60%), yellow (30-60%),
+                    indigo (<30%)
+
+LAYOUT STRUCTURE
+----------------
+  Hero Banner
+    App title + tagline + dataset stats. Always visible above tabs.
+
+  Tab 1 — Get Recommendations
+    Two-column layout:
+    Left  (narrow) : Profile & filter panel (quick picks, multiselect,
+                     4 filters, slider, action buttons)
+    Right (wide)   : Results area (metrics row + ranked job cards)
+
+  Tab 2 — Market Insights
+    KPI row (4 metrics)
+    2x2 chart grid (countries, categories, work arrangement, seniority)
+    Full-width top skills chart
+    Full-width salary distribution chart
+
+  Tab 3 — Browse All Jobs
+    Search bar + 2 dropdowns
+    Sortable dataframe (up to 500 rows, 9 columns)
+
+SKILL BADGE COLOR CODING
+-------------------------
+  Blue   : Programming & technical skills  (Python, SQL, PyTorch)
+  Yellow : Soft skills                     (Communication, Leadership)
+  Cyan   : Cloud & infrastructure          (AWS, Azure, GCP)
+  Green  : AI-specific / other             (RAG, Fine-tuning, LangChain)
+
+
+================================================================================
+10. TECHNOLOGY STACK
+================================================================================
+
+  Category           Library / Tool       Version   Purpose
+  -----------------  -------------------  --------  ----------------------------
+  Language           Python               3.14      Primary application language
+  Web Framework      Streamlit            Latest    UI, state, charts
+  Data Processing    Pandas               Latest    CSV loading, filtering, agg
+  Numerical          NumPy                Latest    Array ops, top-N sorting
+  ML / NLP           scikit-learn         Latest    TF-IDF, cosine similarity
+  Dataset            ai_jobs.csv          v0.2.0    36,250 real job postings
+  Styling            HTML/CSS (inline)    —         Dark-tech UI via st.markdown
+
+PYTHON PACKAGES REQUIRED (pip install)
+----------------------------------------
+  streamlit
+  pandas
+  numpy
+  scikit-learn
+
+Install all at once:
+  pip install streamlit pandas numpy scikit-learn
+
+Run the application:
+  python -m streamlit run app.py
+
+
+================================================================================
+11. DATA FLOW
+================================================================================
+
+  Step 1  APP STARTUP
+          ai_jobs.csv is loaded into a Pandas DataFrame.
+          Cached via @st.cache_data — reloads only when code changes.
+
+  Step 2  PREPROCESSING
+          Skill list columns (stored as "; "-delimited strings) are parsed.
+          A skill_text column is built per job for TF-IDF input.
+
+  Step 3  MODEL BUILD
+          TfidfVectorizer is fitted on all 36,250 skill_text values.
+          The (36,250 × 5,000) sparse matrix is cached via @st.cache_resource.
+
+  Step 4  USER INPUT
+          User selects skills and filters via sidebar widgets.
+          Session state persists selections across page re-renders.
+          Stale skill values are sanitized before passing to multiselect.
+
+  Step 5  INFERENCE
+          User skill string is transformed by the fitted vectorizer.
+          Cosine similarity is computed against the full sparse matrix.
+          A Boolean mask is applied for active filters.
+          Top-N indices and scores are extracted via numpy argsort.
+
+  Step 6  OUTPUT
+          Result rows are looked up from the DataFrame.
+          Each is rendered as a job card with:
+            - Match % score ring
+            - Job title, company, location
+            - Category / seniority / work arrangement badges
+            - Salary (if disclosed)
+            - All skills (up to 8 chips)
+            - User's matched skills (green, explainability)
+            - Direct source URL link
+
+
+================================================================================
+12. CONSTRAINTS & LIMITATIONS
+================================================================================
+
+  1. SALARY COVERAGE IS LOW (7.55%)
+     Only 7.55% of postings disclose salary. These rows are NOT a random
+     sample — pay-transparency law varies by jurisdiction and disclosure
+     correlates with employer size and location. Treat salary analyses as
+     describing "advertisements that disclosed pay", not the AI job market.
+     Missing salary is published as null. Nothing is imputed or predicted.
+
+  2. GEOGRAPHIC BIAS
+     39.3% of postings are from the United States. China, most of Africa,
+     and Latin America are substantially under-represented because employers
+     there use different ATS platforms not covered in this dataset.
+
+  3. SINGLE SNAPSHOT
+     The dataset is a static single-time snapshot (collected December 2026).
+     No longitudinal history is available. Trends over time cannot be inferred.
+
+  4. SENIORITY & CATEGORY FROM TITLE
+     Seniority level and job category are inferred from the job title only.
+     If a title states no level, the seniority is null rather than guessed.
+
+  5. NO VERBATIM ADVERTISEMENT TEXT
+     No advertisement body text is included (by design — see LICENSE.txt).
+     Use source_url to read the original advertisement.
+
+  6. TF-IDF SEMANTIC GAP
+     TF-IDF does not understand semantic similarity. "PyTorch" and
+     "deep learning framework" are treated as completely unrelated terms.
+     This can reduce match quality for jobs using non-canonical skill names.
+
+  7. SINGLE-USER APPLICATION
+     The app is designed for local single-user deployment. No concurrent
+     multi-session support beyond Streamlit's default handling.
+
+  8. ACCURACY NOT HUMAN-VERIFIED
+     Skill extraction, seniority inference, and work arrangement detection
+     are automated. Some rows may contain extraction errors.
+
+
+================================================================================
+13. ASSUMPTIONS
+================================================================================
+
+  1. The dataset file ai_jobs.csv is available at the configured path and
+     is not moved or modified during application runtime.
+
+  2. Python 3.10 or later is installed on the host machine.
+
+  3. The following Python packages are installed in the active environment:
+     streamlit, pandas, numpy, scikit-learn.
+
+  4. The host machine has at least 1 GB of free RAM to hold the full
+     DataFrame (~36K rows) and the TF-IDF sparse matrix simultaneously.
+     Estimated memory usage: 200–400 MB.
+
+  5. Users understand that the match score reflects skill token overlap,
+     not role suitability, compensation fit, or cultural fit.
+
+  6. All canonical skill names in quick-pick presets exactly match names
+     present in the dataset's all_skills column. Mismatched names will
+     be silently dropped by the session state sanitizer.
+
+  7. The application runs on a local network or localhost. No HTTPS,
+     authentication, or firewall configuration is required.
+
+
+================================================================================
+14. FUTURE ENHANCEMENTS
+================================================================================
+
+  Priority  Enhancement                  Description
+  --------  ---------------------------  ----------------------------------------
+  HIGH      Sentence-BERT Matching       Replace TF-IDF with transformer embeddings
+                                         (e.g., all-MiniLM-L6-v2) for semantic
+                                         similarity between skills and job text.
+
+  HIGH      Resume PDF Upload            Extract skills automatically from an
+                                         uploaded resume using spaCy NER or
+                                         a custom skill extractor.
+
+  MEDIUM    Salary Prediction Model      XGBoost regression trained on the 7.55%
+                                         of postings with disclosed salary.
+                                         Must include clear bias disclaimer.
+
+  MEDIUM    Skill Gap Analyzer           Show which skills the user currently lacks
+                                         for their top-matched jobs, with learning
+                                         resource suggestions.
+
+  MEDIUM    Skill Co-occurrence Graph    NetworkX / Gephi graph showing which skills
+                                         frequently appear together across postings.
+
+  MEDIUM    Filtering by Salary Range    Allow users to filter results by minimum
+                                         or maximum annual salary (USD).
+
+  LOW       Live Data Feed               Scheduled scraping from open ATS APIs to
+                                         keep the dataset fresh beyond one snapshot.
+
+  LOW       User Profiles (Saved)        Save skill profiles locally using SQLite
+                                         or browser localStorage so users can
+                                         return to their saved profile.
+
+  LOW       Email Alerts                 Notify user when new jobs matching their
+                                         profile are added to the dataset.
+
+  LOW       Multi-language Support       Translate UI labels for non-English users
+                                         (the dataset contains 20+ language postings).
+
+
+================================================================================
+15. PYTHON PACKAGE REQUIREMENTS
+================================================================================
+
+The following packages are required to run the application.
+All are available via pip and have no special system dependencies.
+
+  Package         Minimum Version   Purpose
+  --------------  ----------------  -------------------------------------------
+  streamlit       1.30.0            Web UI framework, session state, charts
+  pandas          2.0.0             DataFrame operations, CSV loading, filtering
+  numpy           1.24.0            Array math, sparse matrix operations
+  scikit-learn    1.3.0             TF-IDF vectorizer, cosine similarity
+
+INSTALLATION COMMAND
+--------------------
+  pip install streamlit pandas numpy scikit-learn
+
+RUNNING THE APPLICATION
+-----------------------
+  python -m streamlit run app.py
+
+  The app will open automatically at:
+    Local URL   : http://localhost:8501
+    Network URL : http://<your-ip>:8501
+
+VERIFIED PYTHON VERSION
+-----------------------
+  Python 3.14 (tested)
+  Compatible with Python 3.10+
+
+
+================================================================================
+END OF DOCUMENT
+================================================================================
+  AI Job Recommender System — Software Requirements Document
+  Version 1.0 | December 2026 | SEM 6 Internship Project
+================================================================================
